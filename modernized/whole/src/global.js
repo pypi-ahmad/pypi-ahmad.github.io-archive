@@ -117,7 +117,8 @@ export const GlobalStyles = createGlobalStyle`
     font-optical-sizing: auto;
     font-size: clamp(1rem, 0.98rem + 0.18vw, 1.0625rem);
     line-height: 1.6;
-    letter-spacing: 0;
+    /* Light text on a dark surface looks tighter, so dark mode adds a touch of tracking (components set their own leading). */
+    letter-spacing: ${({ theme }) => (theme.name === "dark" ? "0.01em" : "0")};
     text-rendering: optimizeLegibility;
     transition:
       background-color var(--theme-transition-colors),
