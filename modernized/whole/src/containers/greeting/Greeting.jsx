@@ -31,19 +31,19 @@ export default function Greeting() {
         </motion.p>
         <motion.div {...revealMotion(2, true)} className="hero-actions">
           <Link
-            className="button fill-accent text-on-accent border-soft radius-control transition-surface"
+            className="action button fill-accent text-on-accent border-soft radius-control transition-surface"
             to="/contact"
           >
             Contact me
           </Link>
           <a
-            className="button button-secondary text-primary border-soft radius-control transition-surface"
+            className="action button button-secondary text-primary border-soft radius-control transition-surface"
             href="#professional-work"
           >
             View professional work
           </a>
           {socialMediaLinks.github?.trim() && (
-            <a className="button button-secondary text-primary border-soft radius-control" href={socialMediaLinks.github.trim()}>
+            <a className="action button button-secondary text-primary border-soft radius-control" href={socialMediaLinks.github.trim()}>
               View GitHub profile
             </a>
           )}

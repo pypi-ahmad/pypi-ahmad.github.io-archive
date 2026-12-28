@@ -94,7 +94,7 @@
   border: 1px solid var(--control-border);
   border-radius: var(--control-radius);
   padding: 0.7rem 1rem;
-  min-height: 44px;
+  min-height: var(--touch-target);
   cursor: pointer;
   max-width: 100%;
   white-space: normal;
@@ -757,7 +757,7 @@
 .gh .gh-view-nav a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--touch-target);
   padding: 0.65rem 1rem;
   border-radius: var(--control-radius, 12px);
   border: 1px solid transparent;
@@ -818,7 +818,7 @@
 .gh select {
   font: inherit;
   font-size: 1rem;
-  min-height: 44px;
+  min-height: var(--touch-target);
   width: 100%;
   min-width: 0;
   max-width: 100%;
@@ -835,7 +835,7 @@
 .gh-checks label {
   display: flex;
   align-items: center;
-  min-height: 44px;
+  min-height: var(--touch-target);
 }
 .gh input[type="checkbox"] {
   width: 24px;

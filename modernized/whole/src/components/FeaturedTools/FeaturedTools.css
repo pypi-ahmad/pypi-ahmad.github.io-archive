@@ -13,7 +13,7 @@
 .featured-tool h4 { font-size: 1rem; margin: 1.5rem 0 0.5rem; }
 .featured-tool__links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1.5rem; }
 .featured-tools a { color: var(--accent-solid); text-underline-offset: 0.2em; }
-.featured-tool__links a { display: inline-flex; align-items: center; min-height: 44px; }
+.featured-tool__links a { display: inline-flex; align-items: center; min-height: var(--touch-target); }
 .featured-tool__setup { border-inline-start: 1px solid var(--border); padding-inline-start: clamp(1rem, 3vw, 2rem); }
 .featured-tool__setup-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .featured-tool__setup-heading h4 { margin: 0; font-size: 1.2rem; }
@@ -21,7 +21,7 @@
 .featured-tool__setup > p { font-size: 0.9rem; }
 .featured-tool__command { margin-top: 1rem; border: 1px solid var(--border); border-radius: var(--control-radius); padding: 0.75rem; }
 .featured-tool__command-heading { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; font-size: 0.85rem; font-weight: 600; }
-.featured-tool__command button { flex-shrink: 0; min-height: 44px; padding: 0.4rem 0.75rem; border: 1px solid var(--border); border-radius: var(--control-radius); background: var(--card); color: var(--accent-solid); cursor: pointer; font: inherit; }
+.featured-tool__command button { flex-shrink: 0; min-height: var(--touch-target); padding: 0.4rem 0.75rem; border: 1px solid var(--border); border-radius: var(--control-radius); background: var(--card); color: var(--accent-solid); cursor: pointer; font: inherit; }
 .featured-tool__command pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0.5rem 0 0; font-size: 0.8rem; line-height: 1.7; color: var(--text); }
 .featured-tool__copy-status { font-size: 0.8rem; margin: 0; }
 .featured-tool__copy-status:not(:empty) { margin-top: 0.5rem; }

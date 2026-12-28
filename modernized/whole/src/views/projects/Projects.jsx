@@ -23,7 +23,7 @@ export default function Projects() {
         </motion.p>
         <motion.div {...revealMotion(2, true)}>
           <a
-            className="projects-github-link fill-accent text-on-accent radius-control"
+            className="action projects-github-link fill-accent text-on-accent radius-control"
             href={socialMediaLinks.github}
             target="_blank"
             rel="noopener noreferrer"

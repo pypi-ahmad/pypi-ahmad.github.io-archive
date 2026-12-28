@@ -45,3 +45,13 @@
 .transition-elevated { transition: background-color var(--theme-transition-colors), color var(--theme-transition-colors), border-color var(--theme-transition-colors), box-shadow var(--theme-transition-slow), transform var(--theme-transition-fast), filter var(--theme-transition-fast) !important; }
 
 .font-heading { font-family: var(--heading-font-family) !important; letter-spacing: var(--heading-letter-spacing) !important; }
+
+/* Shared base for link-buttons. Zero specificity, so each component's own padding, size and colour still win. */
+:where(.action) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height);
+  font-weight: 700;
+  text-decoration: none;
+}

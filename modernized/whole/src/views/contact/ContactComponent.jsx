@@ -35,13 +35,13 @@ function Contact() {
         </motion.p>
         {(email || github) && <motion.div {...revealMotion(2, true)} className="contact-actions">
           {email && <a
-            className="contact-action contact-action--primary fill-accent text-on-accent"
+            className="action contact-action contact-action--primary fill-accent text-on-accent"
             href={email.href}
           >
             {ContactData.emailLabel}
           </a>}
           {github && <a
-            className="contact-action contact-action--secondary text-primary border-soft"
+            className="action contact-action contact-action--secondary text-primary border-soft"
             href={github.href}
           >
             View GitHub profile

@@ -61,6 +61,8 @@ spacing: { xxs: 4px, xs: 8px, sm: 12px, md: 16px, lg: 24px, xl: 32px, xxl: 48px,
 
 ## Implementation notes
 
+Shared implementation tokens (CSS variables in `modernized/whole/src/global.js`): `--touch-target` (44px) is the minimum size of any tappable control, and `--control-height` (48px) is the standard height of a link-button. Link-buttons take the zero-specificity `.action` base from `src/shell/Page.css` and add only their own padding, size and colour.
+
 Contrast-driven deviations from the Claude values: filled buttons use pressed coral `#A9583E` (brand coral fails 4.5:1 with white text); light-mode accent text `#8E4A34`; light-mode secondary text `#615F59`; dark-mode accent text `#E0937A`.
 
 Upstream documents: https://getdesign.md/claude/design-md and https://getdesign.md/github/design-md

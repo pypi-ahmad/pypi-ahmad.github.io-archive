@@ -52,7 +52,7 @@ function Education() {
             </p>
           </div>
           <Link
-            className="education-projects-link fill-accent text-on-accent radius-control"
+            className="action education-projects-link fill-accent text-on-accent radius-control"
             to="/projects"
           >
             View projects

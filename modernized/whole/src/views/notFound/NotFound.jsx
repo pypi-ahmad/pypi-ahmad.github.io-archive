@@ -27,7 +27,7 @@ function NotFound() {
         <div className="not-found-actions motion-fade" data-motion="fade">
           <Link
             to="/home"
-            className="not-found-link fill-accent text-on-accent"
+            className="action not-found-link fill-accent text-on-accent"
           >
             Return home
           </Link>

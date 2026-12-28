@@ -26,6 +26,8 @@ export const GlobalStyles = createGlobalStyle`
     --page-title-size: clamp(2.125rem, 5vw, 3.5rem);
     --heading-leading: 1.4;
     --reading-measure: 65ch;
+    --touch-target: 44px;
+    --control-height: 48px;
     --header-height: 6rem;
     --header-top: calc(0.75rem + env(safe-area-inset-top, 0px));
     --header-offset: calc(var(--header-height) + var(--header-top) + 0.75rem);
