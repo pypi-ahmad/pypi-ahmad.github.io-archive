@@ -2,30 +2,23 @@
  * Home Page
  *
  * Composes the landing page from container sections:
- * Header, evidence-led hero, selected projects, work details, and footer.
- *
- * Props: { theme }
+ * evidence-led hero, selected projects, and work details. PageChrome supplies the
+ * header, main landmark and footer.
  */
-import Header from "../../components/header/Header";
 import Greeting from "../../containers/greeting/Greeting";
 import FeaturedProjects from "../../containers/FeaturedProjects/FeaturedProjects";
 import HomeDetails from "../../containers/HomeDetails/HomeDetails";
-import Footer from "../../components/footer/Footer";
 import ProfessionalWork, { MetricsStrip } from "../../components/ProfessionalWork/ProfessionalWork";
 
-function Home(props) {
+function Home() {
   return (
-    <div>
-      <Header />
-      <main id="main-content">
-        <Greeting theme={props.theme} />
-        <FeaturedProjects theme={props.theme} />
-        <ProfessionalWork theme={props.theme} />
-        <MetricsStrip theme={props.theme} />
-        <HomeDetails theme={props.theme} />
-      </main>
-      <Footer theme={props.theme} />
-    </div>
+    <>
+      <Greeting />
+      <FeaturedProjects />
+      <ProfessionalWork />
+      <MetricsStrip />
+      <HomeDetails />
+    </>
   );
 }
 

@@ -4,10 +4,11 @@
  * Builds a list of available contact channels from socialMediaLinks data,
  * each showing an icon, label, and description. Used on the /contact page.
  *
- * Props: { theme, items? } — omit items to use configured contact channels.
+ * Props: { items? } — omit items to use configured contact channels.
  */
 import { motion } from "framer-motion";
 import { revealMotion } from "../../themeMotion";
+import { useThemeController } from "../../themeController";
 import "./ContactLinksList.css";
 import { socialMediaLinks as configuredLinks } from "../../portfolio";
 import {
@@ -129,7 +130,8 @@ export const buildContactItems = (links = configuredLinks) => {
   return items;
 };
 
-export default function ContactLinksList({ theme, items = buildContactItems() }) {
+export default function ContactLinksList({ items = buildContactItems() }) {
+  const { resolvedTheme } = useThemeController();
   // The Contact page owns the empty-state message and recovery link, not this reusable list.
   if (items.length === 0) {
     return null;
@@ -147,8 +149,7 @@ export default function ContactLinksList({ theme, items = buildContactItems() })
             aria-label={item.label}
           >
             <span
-              className="contact-links-icon"
-              style={{ color: theme.text }}
+              className="contact-links-icon text-primary"
               aria-hidden="true"
             >
               {item.iconSrc ? (
@@ -158,7 +159,7 @@ export default function ContactLinksList({ theme, items = buildContactItems() })
                   loading="lazy"
                   decoding="async"
                   className={`contact-links-icon-img${
-                    item.invertOnDark && theme?.name === "dark"
+                    item.invertOnDark && resolvedTheme.name === "dark"
                       ? " contact-links-icon-img--invert"
                       : ""
                   }`}
@@ -168,11 +169,11 @@ export default function ContactLinksList({ theme, items = buildContactItems() })
               ) : null}
             </span>
             <div className="contact-links-content">
-              <span className="contact-links-label" style={{ color: theme.text }}>
+              <span className="contact-links-label text-primary">
                 {item.label}
               </span>
               {item.description && (
-                <span className="contact-links-desc" style={{ color: theme.secondaryText }}>
+                <span className="contact-links-desc text-secondary">
                   {item.description}
                 </span>
               )}

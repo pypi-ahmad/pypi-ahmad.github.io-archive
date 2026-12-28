@@ -12,9 +12,10 @@ import AnimatedCursor from "react-animated-cursor";
 import { MotionConfig } from "framer-motion";
 import ErrorBoundary from "../components/ErrorBoundary";
 import RouteNavigation from "../components/RouteNavigation";
+import PageChrome from "./PageChrome";
 import { GlobalStyles } from "../global";
 import { settings } from "../portfolio";
-import { ThemeControllerProvider, useThemeController } from "../themeController";
+import { ThemeControllerProvider } from "../themeController";
 
 /** Page components by route `page` key; src/routes.js is the source of the keys. */
 export const pages = {
@@ -40,7 +41,6 @@ const loadingStyle = {
 
 function PageContent({ page }) {
   const Page = pages[page];
-  const { resolvedTheme } = useThemeController();
   const [isDesktop, setIsDesktop] = useState(true);
 
   // An empty tracking ID keeps local and public browsing free of analytics calls.
@@ -92,7 +92,9 @@ function PageContent({ page }) {
         }
       >
         <RouteNavigation />
-        <Page theme={resolvedTheme} />
+        <PageChrome page={page}>
+          <Page />
+        </PageChrome>
       </Suspense>
     </MotionConfig>
   );

@@ -1,40 +1,35 @@
 import "./CertificationCard.css";
 
 // Credentials can expose verification, a PDF, or both; missing optional fields must stay absent.
-function CertificationCard({ certificate, theme, headingLevel = 4 }) {
+function CertificationCard({ certificate, headingLevel = 4 }) {
   const Title = headingLevel === 3 ? "h3" : "h4";
 
   return (
     <article
-      className={`cert-card${certificate.badgeImagePath ? " cert-card--has-badge" : ""} layer-card shadow-sm`}
-      style={{
-        background: theme.cardBackgroundAlt,
-        border: `${theme.panelBorderWidth} ${theme.panelBorderStyle} ${theme.borderSoft}`,
-        borderRadius: theme.surfaceRadius,
-      }}
+      className={`cert-card${certificate.badgeImagePath ? " cert-card--has-badge" : ""} layer-card shadow-sm fill-card panel-border radius-surface`}
     >
       <div className="cert-card__heading">
         <div>
-          <p className="cert-card__issuer" style={{ color: theme.secondaryText }}>
+          <p className="cert-card__issuer text-secondary">
             {certificate.subtitle}
           </p>
-          <Title className="cert-card__title" style={{ color: theme.text }}>
+          <Title className="cert-card__title text-primary">
             {certificate.title}
           </Title>
           {certificate.completionDate ? (
-            <p className="cert-card__date" style={{ color: theme.secondaryText }}>
+            <p className="cert-card__date text-secondary">
               {certificate.dateLabel || "Completed"} {certificate.completionDate}
             </p>
           ) : null}
           {certificate.summary ? (
-            <p className="cert-card__summary" style={{ color: theme.secondaryText }}>
+            <p className="cert-card__summary text-secondary">
               {certificate.summary}
             </p>
           ) : null}
           {certificate.highlights?.length ? (
             <ul className="cert-card__highlights" aria-label="Course topics">
               {certificate.highlights.map(highlight => (
-                <li key={highlight} style={{ color: theme.secondaryText }}>
+                <li key={highlight} className="text-secondary">
                   {highlight}
                 </li>
               ))}
@@ -45,7 +40,7 @@ function CertificationCard({ certificate, theme, headingLevel = 4 }) {
               <p className="cert-card__skills-label">Skills</p>
               <ul className="cert-card__highlights" aria-label="Credential skills">
                 {certificate.skills.map(skill => (
-                  <li key={skill} style={{ color: theme.secondaryText }}>
+                  <li key={skill} className="text-secondary">
                     {skill}
                   </li>
                 ))}
@@ -72,7 +67,7 @@ function CertificationCard({ certificate, theme, headingLevel = 4 }) {
             aria-label={`Verify credential: ${certificate.title}`}
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: theme.accentSolid }}
+            className="text-accent"
           >
             Verify credential <span aria-hidden="true">↗</span>
           </a>
@@ -83,7 +78,7 @@ function CertificationCard({ certificate, theme, headingLevel = 4 }) {
             aria-label={`View certificate PDF: ${certificate.title}`}
             target="_blank"
             rel="noopener noreferrer"
-            style={{ color: theme.accentSolid }}
+            className="text-accent"
           >
             View certificate PDF <span aria-hidden="true">↗</span>
           </a>

@@ -3,8 +3,6 @@
  *
  * Maps `certifications.certifications` to CertificationCard components.
  * Used inside the Education page.
- *
- * Props: { theme }
  */
 import { motion } from "framer-motion";
 import { revealMotion } from "../../themeMotion";
@@ -31,8 +29,7 @@ const courseCertificates = certifications.certifications.filter(
   certificate => certificate.credentialType !== "professional" && certificate.credentialType !== "skill-badge"
 );
 
-function Certifications(props) {
-  const theme = props.theme;
+function Certifications() {
   return (
     <>
       <section
@@ -41,17 +38,16 @@ function Certifications(props) {
         aria-labelledby="professional-certification-title"
       >
         <motion.div {...revealMotion()} className="education-section-heading">
-          <p className="education-section-label" style={{ color: theme.secondaryText }}>
+          <p className="education-section-label text-secondary">
             Featured achievements
           </p>
           <h2
             id="professional-certification-title"
-            className="certs-header"
-            style={{ color: theme.text }}
+            className="certs-header text-primary"
           >
             Professional certifications
           </h2>
-          <p style={{ color: theme.secondaryText }}>
+          <p className="text-secondary">
             Anthropic certifications in Claude architecture and foundations, and a Google Cloud partner specialist credential.
           </p>
         </motion.div>
@@ -60,7 +56,7 @@ function Certifications(props) {
             <CertificationCard
               key={certificate.title}
               certificate={certificate}
-              theme={theme}
+             
               headingLevel={3}
             />
           ))}
@@ -73,17 +69,16 @@ function Certifications(props) {
         aria-labelledby="google-cloud-skill-badges-title"
       >
         <motion.div {...revealMotion()} className="education-section-heading">
-          <p className="education-section-label" style={{ color: theme.secondaryText }}>
+          <p className="education-section-label text-secondary">
             Google Cloud
           </p>
           <h2
             id="google-cloud-skill-badges-title"
-            className="certs-header"
-            style={{ color: theme.text }}
+            className="certs-header text-primary"
           >
             Skill badges
           </h2>
-          <p style={{ color: theme.secondaryText }}>
+          <p className="text-secondary">
             Issued Google Cloud skill badges for Gemini Enterprise and Antigravity.
           </p>
         </motion.div>
@@ -92,7 +87,7 @@ function Certifications(props) {
             <CertificationCard
               key={certificate.title}
               certificate={certificate}
-              theme={theme}
+             
               headingLevel={3}
             />
           ))}
@@ -101,13 +96,13 @@ function Certifications(props) {
 
       <section className="education-section" id="certs" aria-labelledby="certs-title">
         <motion.div {...revealMotion()} className="education-section-heading">
-          <p className="education-section-label" style={{ color: theme.secondaryText }}>
+          <p className="education-section-label text-secondary">
             Focused learning
           </p>
-          <h2 id="certs-title" className="certs-header" style={{ color: theme.text }}>
+          <h2 id="certs-title" className="certs-header text-primary">
             Course certificates
           </h2>
-          <p style={{ color: theme.secondaryText }}>
+          <p className="text-secondary">
             {courseCertificates.length} course-completion certificates grouped by focus area for faster review.
           </p>
         </motion.div>
@@ -127,11 +122,11 @@ function Certifications(props) {
                 <div className="certification-group-heading">
                   <h3
                     id={`certification-group-${category.toLowerCase().replaceAll(" ", "-")}`}
-                    style={{ color: theme.text }}
+                    className="text-primary"
                   >
                     {category}
                   </h3>
-                  <span style={{ color: theme.secondaryText }}>
+                  <span className="text-secondary">
                     {categoryCertificates.length} {categoryCertificates.length === 1 ? "credential" : "credentials"}
                   </span>
                 </div>
@@ -140,7 +135,7 @@ function Certifications(props) {
                     <CertificationCard
                       key={cert.title}
                       certificate={cert}
-                      theme={theme}
+                     
                     />
                   ))}
                 </div>

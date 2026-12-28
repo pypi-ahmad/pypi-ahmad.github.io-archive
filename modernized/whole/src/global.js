@@ -69,6 +69,7 @@ export const GlobalStyles = createGlobalStyle`
     --surface-background: ${({ theme }) => theme.body};
     --surface-feature: ${({ theme }) => theme.heroGradient};
     --surface-evidence: ${({ theme }) => theme.evidenceSurface};
+    --surface-alt: ${({ theme }) => theme.bodyAlt};
     --text-evidence: ${({ theme }) => theme.evidenceText};
     --border-evidence: ${({ theme }) => theme.evidenceBorder};
     --header-surface: ${({ theme }) => theme.headerSurface};

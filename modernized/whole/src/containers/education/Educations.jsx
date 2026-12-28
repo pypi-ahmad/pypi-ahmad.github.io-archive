@@ -3,8 +3,6 @@
  *
  * Maps `degrees.degrees` to DegreeCard components.
  * Used inside the Education page.
- *
- * Props: { theme }
  */
 import { motion } from "framer-motion";
 import { revealMotion } from "../../themeMotion";
@@ -12,19 +10,17 @@ import "./Educations.css";
 import DegreeCard from "../../components/degreeCard/DegreeCard";
 import { degrees } from "../../portfolio";
 
-function Educations(props) {
-  const theme = props.theme;
-
+function Educations() {
   return (
     <section className="education-section" id="educations" aria-labelledby="degrees-title">
       <motion.div {...revealMotion()} className="education-section-heading">
-        <p className="education-section-label" style={{ color: theme.secondaryText }}>
+        <p className="education-section-label text-secondary">
           Academic foundation
         </p>
-        <h2 id="degrees-title" className="educations-header" style={{ color: theme.text }}>
+        <h2 id="degrees-title" className="educations-header text-primary">
           Degrees
         </h2>
-        <p style={{ color: theme.secondaryText }}>
+        <p className="text-secondary">
           Computer science engineering followed by postgraduate study in data
           analytics and decision sciences.
         </p>
@@ -32,7 +28,7 @@ function Educations(props) {
       <motion.div {...revealMotion()} className="educations-body-div">
         {degrees.degrees.map((degree) => {
           return (
-            <DegreeCard key={degree.title} degree={degree} theme={theme} />
+            <DegreeCard key={degree.title} degree={degree} />
           );
         })}
       </motion.div>

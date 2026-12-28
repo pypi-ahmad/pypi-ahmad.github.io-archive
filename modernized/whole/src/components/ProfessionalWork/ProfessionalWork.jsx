@@ -4,14 +4,14 @@ import { revealMotion } from "../../themeMotion";
 import { homeMetrics, featuredProfessionalProjects } from "../../data/homePage";
 import "./ProfessionalWork.css";
 
-export function MetricsStrip({ theme }) {
-  return <section className="metrics-section" aria-label="Professional results" style={{ color: theme.secondaryText }}>
-    <ul className="metrics-strip" style={{ background: theme.evidenceSurface, borderColor: theme.evidenceBorder }}>
+export function MetricsStrip() {
+  return <section className="metrics-section text-secondary" aria-label="Professional results">
+    <ul className="metrics-strip fill-evidence border-evidence">
       {homeMetrics.map(metric => <li key={metric.label}>
         <Link to={metric.href} aria-label={`${metric.label}: ${metric.value}. Read the project story.`}>
-          <strong style={{ color: theme.evidenceText }}>{metric.value}</strong>
-          <span className="metric-label" style={{ color: theme.accentSolid }}>{metric.label}</span>
-          <span className="metric-context" style={{ color: theme.secondaryText }}>{metric.context}</span>
+          <strong className="text-evidence">{metric.value}</strong>
+          <span className="metric-label text-accent">{metric.label}</span>
+          <span className="metric-context text-secondary">{metric.context}</span>
         </Link>
       </li>)}
     </ul>
@@ -19,18 +19,18 @@ export function MetricsStrip({ theme }) {
   </section>;
 }
 
-export default function ProfessionalWork({ theme }) {
-  return <section id="professional-work" className="professional-section" aria-labelledby="professional-work-title" style={{ color: theme.secondaryText }}>
-    <p className="professional-eyebrow" style={{ color: theme.secondaryText }}>Selected professional work</p>
-    <h2 id="professional-work-title" style={{ color: theme.text }}>Featured professional projects</h2>
+export default function ProfessionalWork() {
+  return <section id="professional-work" className="professional-section text-secondary" aria-labelledby="professional-work-title">
+    <p className="professional-eyebrow text-secondary">Selected professional work</p>
+    <h2 id="professional-work-title" className="text-primary">Featured professional projects</h2>
     <p>Three projects spanning production machine learning, document AI, and agentic workflows.</p>
     <Link className="professional-link" to="/experience">View all professional work</Link>
     <div className="professional-grid">
-      {featuredProfessionalProjects.map((project, index) => <motion.article {...revealMotion(index)} key={project.id} aria-labelledby={`professional-${project.id}`} style={{ background: theme.cardBackgroundAlt, borderColor: theme.borderSoft }}>
+      {featuredProfessionalProjects.map((project, index) => <motion.article {...revealMotion(index)} key={project.id} aria-labelledby={`professional-${project.id}`} className="fill-card border-soft">
         <p className="professional-company">{project.company}</p>
-        <h3 id={`professional-${project.id}`} style={{ color: theme.text }}>{project.title}</h3>
+        <h3 id={`professional-${project.id}`} className="text-primary">{project.title}</h3>
         <p>{project.summary}</p>
-        <h4 style={{ color: theme.text }}>My contribution</h4>
+        <h4 className="text-primary">My contribution</h4>
         <p>{project.contribution}</p>
         <Link className="professional-link" to={`/experience#${project.id}`} aria-label={`Read ${project.title} professional story`}>Read project story</Link>
       </motion.article>)}

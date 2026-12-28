@@ -1,7 +1,5 @@
 import { lazy, Suspense } from "react";
 import { Link, useLocation, useSearchParams } from "../../lib/router";
-import Header from "../../components/header/Header";
-import Footer from "../../components/footer/Footer";
 import { useDashboard } from "../../components/github/dashboardStore";
 import { Summary, DataStatus } from "../../components/github/GitHubSummary";
 import { githubWork } from "../../data/githubWork";
@@ -22,7 +20,7 @@ const legacy = {
   "#contribution-history": "activity",
   "#contribution-arcade": "arcade",
 };
-export default function GitHubPage({ theme }) {
+export default function GitHubPage() {
   const state = useDashboard();
   const [rawParams, setParams] = useSearchParams();
   const params = normalizeViewParams(rawParams, state.data);
@@ -51,89 +49,85 @@ export default function GitHubPage({ theme }) {
   const props = { data, year, params, update };
   return (
     <>
-      <Header />
-      <main id="main-content" className="gh gh-page">
-        <section className="gh-hero">
-          <p className="gh-eyebrow">Open-source activity</p>
-          <h1>GitHub statistics</h1>
-          <p>My public repositories, releases, and contributions.</p>
-          <a className="gh-button" href={githubData.profile}>
-            View GitHub profile <span aria-hidden="true">↗</span>
-          </a>
-        </section>
-        <nav className="gh-section-nav gh-view-nav" aria-label="GitHub views">
-          {tabs.map((value) => {
-            const next = new URLSearchParams(params);
-            next.set("tab", value);
-            return (
-              <Link
-                key={value}
-                to={`?${next}`}
-                aria-current={tab === value ? "page" : undefined}
-              >
-                {value[0].toUpperCase() + value.slice(1)}
-              </Link>
-            );
-          })}
-        </nav>
-        {tab !== "animations" && <DataStatus {...state} />}
-        {tab === "animations" && (
-          <Suspense fallback={<p role="status">Loading animations…</p>}>
-            <Animations />
-          </Suspense>
-        )}
-        {data && (
-          <Suspense fallback={<p role="status">Loading {tab}…</p>}>
-            {tab === "overview" && (
-              <>
-                <section id="statistics" className="gh-section">
-                  <h2>At a glance</h2>
-                  <Summary summary={data.summary} compact />
-                  <p className="gh-hint">{data.scope}</p>
-                </section>
-                <GitHubVisualOverview data={data} />
-              </>
-            )}
-            {tab === "projects" && (
-              <>
-                <section className="gh-section">
-                  <h2>What I’m building</h2>
-                  <p>
-                    Three selected projects, with milestones linked to public
-                    evidence.
-                  </p>
-                  <div className="gh-repository-grid">
-                    {githubWork.map((work) => (
-                      <article key={work.repository} className="gh-panel">
-                        <h3>
-                          <a
-                            href={`https://github.com/pypi-ahmad/${work.repository}`}
-                          >
-                            {work.name}
-                          </a>
-                        </h3>
-                        <p>{work.description}</p>
-                        <p>
-                          <a href={work.evidence}>{work.milestone}</a>
-                        </p>
-                        <p>Next step: not announced yet</p>
-                        <p className="gh-hint">
-                          Last reviewed {work.reviewedAt}
-                        </p>
-                      </article>
-                    ))}
-                  </div>
-                </section>
-                <Projects {...props} />
-              </>
-            )}
-            {tab === "activity" && <Activity {...props} />}
-            {tab === "impact" && <Impact {...props} />}
-            {tab === "arcade" && <Arcade {...props} />}
-          </Suspense>
-        )}
-      </main>
-      <Footer theme={theme} />
+      <section className="gh-hero">
+        <p className="gh-eyebrow">Open-source activity</p>
+        <h1>GitHub statistics</h1>
+        <p>My public repositories, releases, and contributions.</p>
+        <a className="gh-button" href={githubData.profile}>
+          View GitHub profile <span aria-hidden="true">↗</span>
+        </a>
+      </section>
+      <nav className="gh-section-nav gh-view-nav" aria-label="GitHub views">
+        {tabs.map((value) => {
+          const next = new URLSearchParams(params);
+          next.set("tab", value);
+          return (
+            <Link
+              key={value}
+              to={`?${next}`}
+              aria-current={tab === value ? "page" : undefined}
+            >
+              {value[0].toUpperCase() + value.slice(1)}
+            </Link>
+          );
+        })}
+      </nav>
+      {tab !== "animations" && <DataStatus {...state} />}
+      {tab === "animations" && (
+        <Suspense fallback={<p role="status">Loading animations…</p>}>
+          <Animations />
+        </Suspense>
+      )}
+      {data && (
+        <Suspense fallback={<p role="status">Loading {tab}…</p>}>
+          {tab === "overview" && (
+            <>
+              <section id="statistics" className="gh-section">
+                <h2>At a glance</h2>
+                <Summary summary={data.summary} compact />
+                <p className="gh-hint">{data.scope}</p>
+              </section>
+              <GitHubVisualOverview data={data} />
+            </>
+          )}
+          {tab === "projects" && (
+            <>
+              <section className="gh-section">
+                <h2>What I’m building</h2>
+                <p>
+                  Three selected projects, with milestones linked to public
+                  evidence.
+                </p>
+                <div className="gh-repository-grid">
+                  {githubWork.map((work) => (
+                    <article key={work.repository} className="gh-panel">
+                      <h3>
+                        <a
+                          href={`https://github.com/pypi-ahmad/${work.repository}`}
+                        >
+                          {work.name}
+                        </a>
+                      </h3>
+                      <p>{work.description}</p>
+                      <p>
+                        <a href={work.evidence}>{work.milestone}</a>
+                      </p>
+                      <p>Next step: not announced yet</p>
+                      <p className="gh-hint">
+                        Last reviewed {work.reviewedAt}
+                      </p>
+                    </article>
+                  ))}
+                </div>
+              </section>
+              <Projects {...props} />
+            </>
+          )}
+          {tab === "activity" && <Activity {...props} />}
+          {tab === "impact" && <Impact {...props} />}
+          {tab === "arcade" && <Arcade {...props} />}
+        </Suspense>
+      )}
     </>
   );
 }

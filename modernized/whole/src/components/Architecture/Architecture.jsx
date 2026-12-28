@@ -13,27 +13,27 @@ function Steps({ steps, label }) {
   </ol>;
 }
 
-export default function Architecture({ theme }) {
-  return <section id="architecture" className="architecture-section" aria-labelledby="architecture-title" style={{ color: theme.secondaryText }}>
-    <p className="architecture-eyebrow" style={{ color: theme.secondaryText }}>Architecture</p>
-    <h2 id="architecture-title" style={{ color: theme.text }}>How the systems are put together</h2>
+export default function Architecture() {
+  return <section id="architecture" className="architecture-section text-secondary" aria-labelledby="architecture-title">
+    <p className="architecture-eyebrow text-secondary">Architecture</p>
+    <h2 id="architecture-title" className="text-primary">How the systems are put together</h2>
     <p className="architecture-intro">Three professional systems, with detailed decisions and results on the Experience page.</p>
     <div className="architecture-grid">
-      {architectures.map((system, index) => <motion.article {...revealMotion(index)} key={system.id} className="architecture-card" aria-labelledby={`architecture-${system.id}`} style={{ background: theme.cardBackgroundAlt, borderColor: theme.borderSoft }}>
-        <h3 id={`architecture-${system.id}`} style={{ color: theme.text }}>{system.title}</h3>
+      {architectures.map((system, index) => <motion.article {...revealMotion(index)} key={system.id} className="architecture-card fill-card border-soft" aria-labelledby={`architecture-${system.id}`}>
+        <h3 id={`architecture-${system.id}`} className="text-primary">{system.title}</h3>
         <p>{system.subtitle}</p>
-        {system.systemLabel ? <p className="architecture-system" style={{ color: theme.text }}>{system.systemLabel}</p> : null}
+        {system.systemLabel ? <p className="architecture-system text-primary">{system.systemLabel}</p> : null}
         <div className="architecture-paths">
           {system.paths.map(path => <div key={path.label} className="architecture-path">
-            <h4 style={{ color: theme.text }}>{path.label}</h4>
+            <h4 className="text-primary">{path.label}</h4>
             <Steps steps={path.steps} label={`${system.title}: ${path.label}`} />
             {path.branches?.map(branch => <div className="architecture-branch" key={branch.label}>
-              <h5 style={{ color: theme.text }}>{branch.label}</h5>
+              <h5 className="text-primary">{branch.label}</h5>
               <Steps steps={branch.steps} label={branch.label} />
             </div>)}
           </div>)}
         </div>
-        {system.convergence ? <p className="architecture-convergence" style={{ color: theme.text }}>Both context paths feed: <strong>{system.convergence}</strong></p> : null}
+        {system.convergence ? <p className="architecture-convergence text-primary">Both context paths feed: <strong>{system.convergence}</strong></p> : null}
         <ul className="architecture-notes">{system.notes.map(note => <li key={note}>{note}</li>)}</ul>
         <Link className="architecture-link" to={`/experience#${system.id}`} aria-label={`Read ${system.title} engineering story`}>Read project story</Link>
       </motion.article>)}

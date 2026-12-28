@@ -1,85 +1,49 @@
 import { motion } from "framer-motion";
 import { Link } from "../../lib/router";
 import { homePageData, socialMediaLinks } from "../../portfolio";
-import {
-  buildThemeBackground,
-  buildThemeShadow,
-  themeSurfaceTransition,
-  themeTextTransition,
-  revealMotion,
-} from "../../themeMotion";
+import { revealMotion } from "../../themeMotion";
 import "./Greeting.css";
 
-export default function Greeting({ theme }) {
+export default function Greeting() {
   // Keep the main heading outside reveal wrappers so page identity is visible before entrances finish.
   return (
     <section
       id="greeting"
-      className="greet-main"
+      className="greet-main panel panel--hero"
       aria-labelledby="home-title"
-      style={{
-        background: buildThemeBackground(theme.heroGradient, theme.heroPattern),
-        border: `${theme.panelBorderWidth} ${theme.panelBorderStyle} ${theme.borderSoft}`,
-        borderRadius: theme.heroRadius,
-        boxShadow: buildThemeShadow(
-          `0 2px 8px ${theme.shadowColor}`,
-          theme.panelGlow
-        ),
-      }}
     >
       <div className="hero-copy">
         <div className="hero-atmosphere" aria-hidden="true" />
-        <motion.p {...revealMotion(0, true)} className="hero-eyebrow" style={{ color: theme.secondaryText }}>
+        <motion.p {...revealMotion(0, true)} className="hero-eyebrow text-secondary">
           {homePageData.hero.eyebrow}
         </motion.p>
         <h1
           id="home-title"
-          className="greeting-text"
-          style={{
-            color: theme.text,
-            fontFamily: theme.accentFontFamily,
-            letterSpacing: theme.accentLetterSpacing,
-            transition: themeTextTransition,
-          }}
+          className="greeting-text text-primary font-heading transition-text"
         >
           {homePageData.hero.title}
         </h1>
         <motion.p
           {...revealMotion(1, true)}
-          className="greeting-text-p"
-          style={{ color: theme.secondaryText, transition: themeTextTransition }}
+          className="greeting-text-p text-secondary transition-text"
         >
           {homePageData.hero.introduction}
         </motion.p>
         <motion.div {...revealMotion(2, true)} className="hero-actions">
           <Link
-            className="button"
+            className="button fill-accent text-on-accent border-soft radius-control transition-surface"
             to="/contact"
-            style={{
-              background: theme.accentGradient,
-              color: theme.accentText,
-              borderColor: theme.borderColor,
-              borderRadius: theme.controlRadius,
-              transition: themeSurfaceTransition,
-            }}
           >
             Contact me
           </Link>
           <a
-            className="button button-secondary"
+            className="button button-secondary text-primary border-soft radius-control transition-surface"
             href="#professional-work"
-            style={{
-              color: theme.text,
-              borderColor: theme.borderSoft,
-              borderRadius: theme.controlRadius,
-              transition: themeSurfaceTransition,
-            }}
           >
             View professional work
           </a>
           {socialMediaLinks.github?.trim() && (
-            <a className="button button-secondary" href={socialMediaLinks.github.trim()}
-              style={{ color: theme.text, borderColor: theme.borderSoft, borderRadius: theme.controlRadius }}>
+            <a className="button button-secondary text-primary border-soft radius-control" href={socialMediaLinks.github.trim()}>
               View GitHub profile
             </a>
           )}

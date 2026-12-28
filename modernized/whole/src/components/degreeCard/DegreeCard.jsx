@@ -1,15 +1,10 @@
 import "./DegreeCard.css";
 
 // Coursework keeps older data compatible by stripping its decorative prefix at the display boundary.
-function DegreeCard({ degree, theme }) {
+function DegreeCard({ degree }) {
   return (
     <article
-      className="degree-card layer-card shadow-sm"
-      style={{
-        background: theme.cardBackgroundAlt,
-        border: `${theme.panelBorderWidth} ${theme.panelBorderStyle} ${theme.borderSoft}`,
-        borderRadius: theme.surfaceRadius,
-      }}
+      className="degree-card layer-card shadow-sm fill-card panel-border radius-surface"
     >
       <div className="degree-card__logo" aria-hidden="true">
         <img
@@ -22,25 +17,24 @@ function DegreeCard({ degree, theme }) {
         />
       </div>
       <div className="degree-card__content">
-        <p className="degree-card__duration" style={{ color: theme.secondaryText }}>
+        <p className="degree-card__duration text-secondary">
           {degree.duration}
         </p>
-        <h3 style={{ color: theme.text }}>{degree.subtitle}</h3>
-        <p className="degree-card__institution" style={{ color: theme.secondaryText }}>
+        <h3 className="text-primary">{degree.subtitle}</h3>
+        <p className="degree-card__institution text-secondary">
           {degree.title}
         </p>
-        <ul className="degree-card__coursework" style={{ color: theme.secondaryText }}>
+        <ul className="degree-card__coursework text-secondary">
           {degree.descriptions.map(description => (
             <li key={description}>{description.replace(/^⚡\s*/, "")}</li>
           ))}
         </ul>
         <a
-          className="degree-card__link"
+          className="degree-card__link text-accent"
           href={degree.websiteLink}
           aria-label={`Visit institution: ${degree.title}`}
           target="_blank"
           rel="noopener noreferrer"
-          style={{ color: theme.accentSolid }}
         >
           Visit institution <span aria-hidden="true">↗</span>
         </a>

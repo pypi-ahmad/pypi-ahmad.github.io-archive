@@ -2,7 +2,7 @@ import { Link } from "../../lib/router";
 import styled from "styled-components";
 import { motion } from "framer-motion";
 import { homePageData } from "../../portfolio";
-import { buildThemeBackground, buildThemeShadow, revealMotion } from "../../themeMotion";
+import { revealMotion } from "../../themeMotion";
 
 const Container = styled.section`
   width: min(var(--container-max-width), calc(100% - (var(--page-gutter) * 2)));
@@ -95,14 +95,14 @@ const ContactLink = styled(Link)`
   }
 `;
 
-export default function HomeDetails({ theme }) {
+export default function HomeDetails() {
   return (
     <Container aria-labelledby="method-title">
       <Method {...revealMotion()}>
-        <h2 id="method-title" style={{ color: theme.text }}>
+        <h2 id="method-title" className="text-primary">
           How I work
         </h2>
-        <p style={{ color: theme.secondaryText }}>{homePageData.method}</p>
+        <p className="text-secondary">{homePageData.method}</p>
       </Method>
 
       <WorkGrid>
@@ -110,40 +110,25 @@ export default function HomeDetails({ theme }) {
           <WorkCard
             {...revealMotion(index)}
             key={area.title}
-            style={{
-              background: buildThemeBackground(
-                theme.cardBackgroundAlt,
-                theme.surfacePattern
-              ),
-              border: `${theme.panelBorderWidth} ${theme.panelBorderStyle} ${theme.borderSoft}`,
-              borderRadius: theme.surfaceRadius,
-              boxShadow: buildThemeShadow(
-                `0 2px 8px ${theme.shadowColor}`,
-                theme.panelGlow
-              ),
-            }}
+            className="fill-card radius-surface panel"
           >
-            <h3 style={{ color: theme.text }}>{area.title}</h3>
-            <p style={{ color: theme.secondaryText }}>{area.description}</p>
+            <h3 className="text-primary">{area.title}</h3>
+            <p className="text-secondary">{area.description}</p>
           </WorkCard>
         ))}
       </WorkGrid>
 
       <Closing
         {...revealMotion()}
-        style={{
-          background: buildThemeBackground(theme.accentSoft, theme.surfacePattern),
-          border: `${theme.panelBorderWidth} ${theme.panelBorderStyle} ${theme.borderSoft}`,
-          borderRadius: theme.surfaceRadius,
-        }}
+        className="fill-accent-soft panel-border radius-surface"
       >
         <div>
-          <h2 style={{ color: theme.text }}>{homePageData.closing.title}</h2>
-          <p style={{ color: theme.secondaryText }}>
+          <h2 className="text-primary">{homePageData.closing.title}</h2>
+          <p className="text-secondary">
             {homePageData.closing.description}
           </p>
         </div>
-        <ContactLink className="motion-action" theme={theme} to="/contact">
+        <ContactLink className="motion-action" to="/contact">
           Contact me
         </ContactLink>
       </Closing>

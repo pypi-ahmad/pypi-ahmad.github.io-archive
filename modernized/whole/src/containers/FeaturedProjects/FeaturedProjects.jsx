@@ -47,13 +47,13 @@ const ProjectsLink = styled(Link)`
   }
 `;
 
-export default function FeaturedProjects({ theme }) {
+export default function FeaturedProjects() {
   // Selection follows the authored project order rather than timestamps or a network response.
   return (
     <Container id="selected-work" aria-labelledby="selected-work-title">
       <Title
         id="selected-work-title"
-        theme={theme}
+       
         {...revealMotion()}
       >
         Selected projects
@@ -63,7 +63,7 @@ export default function FeaturedProjects({ theme }) {
           <ProjectCard key={project.id} repo={project} caseStudy revealIndex={index} />
         ))}
       </Grid>
-      <ProjectsLink className="motion-action" theme={theme} to="/projects">
+      <ProjectsLink className="motion-action" to="/projects">
         View projects
       </ProjectsLink>
     </Container>

@@ -1,55 +1,32 @@
 import { Link } from "../../lib/router";
-import Header from "../../components/header/Header";
-import Footer from "../../components/footer/Footer";
-import {
-  buildThemeBackground,
-  buildThemeShadow,
-  themeElevatedSurfaceTransition,
-} from "../../themeMotion";
 import "./NotFound.css";
 
-function NotFound(props) {
-  const theme = props.theme;
-
+function NotFound() {
   return (
-    <div className="not-found-main">
-      <Header />
-      <main className="basic-not-found" id="main-content">
-        <section
-          className="not-found-card"
-          style={{
-            background: buildThemeBackground(theme.bodyAlt, theme.surfacePattern),
-            border: `${theme.panelBorderWidth} ${theme.panelBorderStyle} ${theme.borderSoft}`,
-            boxShadow: buildThemeShadow(`0 2px 8px ${theme.shadowColor}`, theme.panelGlow),
-            transition: themeElevatedSurfaceTransition,
-          }}
-          aria-labelledby="not-found-title"
-        >
-          <p className="not-found-code" style={{ color: theme.text }}>
-            404
-          </p>
-          <h1 id="not-found-title" className="not-found-title" style={{ color: theme.text }}>
-            Page not found
-          </h1>
-          <p className="not-found-description" style={{ color: theme.secondaryText }}>
-            This page does not exist or has moved. Return home to explore the portfolio.
-          </p>
-          <div className="not-found-actions motion-fade" data-motion="fade">
-            <Link
-              to="/home"
-              className="not-found-link"
-              style={{
-                background: theme.accentGradient,
-                color: theme.accentText,
-              }}
-            >
-              Return home
-            </Link>
-          </div>
-        </section>
-      </main>
-      <Footer theme={theme} />
-    </div>
+    <>
+      <section
+        className="not-found-card fill-alt panel transition-elevated"
+        aria-labelledby="not-found-title"
+      >
+        <p className="not-found-code text-primary">
+          404
+        </p>
+        <h1 id="not-found-title" className="not-found-title text-primary">
+          Page not found
+        </h1>
+        <p className="not-found-description text-secondary">
+          This page does not exist or has moved. Return home to explore the portfolio.
+        </p>
+        <div className="not-found-actions motion-fade" data-motion="fade">
+          <Link
+            to="/home"
+            className="not-found-link fill-accent text-on-accent"
+          >
+            Return home
+          </Link>
+        </div>
+      </section>
+    </>
   );
 }
 
