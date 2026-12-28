@@ -17,7 +17,13 @@ until you cut over.
 
 Each route mounts one React island, `src/shell/PageShell.jsx` (`client:only="react"`), which supplies the error
 boundary, theme, motion, global styles and analytics, then loads the page component. The page components,
-styled-components theme, data files, CSS and assets are unchanged apart from the router import.
+styled-components theme, data files, CSS and assets are unchanged apart from the router import and the layout change below.
+
+`src/shell/PageChrome.jsx` owns the header, `<main id="main-content">` and footer for every page except the splash
+screen, so views return only their sections and no longer take a `theme` prop. Panel colours, borders and radii
+are token classes in `src/shell/Page.css` (`.fill-card`, `.text-secondary`, `.panel`, and so on) instead of inline
+styles. `node scripts/check-style-parity.mjs snapshot <file>` records every element's computed style and box on all routes in
+both themes; `compare <before> <after>` must print PASS after any change to this layer.
 
 Why `client:only`: the theme lives in JavaScript (styled-components plus a stored light/dark choice), so
 server-rendered markup would flash the wrong theme and mismatch on hydration. The behaviour is the same as the SPA.

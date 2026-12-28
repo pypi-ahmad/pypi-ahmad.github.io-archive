@@ -11,13 +11,13 @@ import { MetricsStrip } from "../components/ProfessionalWork/ProfessionalWork";
 import React from "react";
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import { axe, toHaveNoViolations } from "jest-axe";
 import Header from "../components/header/Header";
 import Footer from "../components/footer/Footer";
 import Greeting from "../containers/greeting/Greeting";
 import ExperienceCard from "../components/experienceCard/ExperienceCard";
-import { renderWithProviders, darkTheme } from "../test/testUtils";
+import { renderWithProviders } from "../test/testUtils";
 
 // Extend expect with axe matchers
 expect.extend(toHaveNoViolations);
@@ -48,13 +48,13 @@ describe("Accessibility — Semantic HTML & ARIA", () => {
   });
 
   it("Footer heart emoji has role='img' and aria-label='love'", () => {
-    renderWithProviders(<Footer theme={darkTheme} />);
+    renderWithProviders(<Footer />);
     const heart = screen.getByRole("img", { name: "love" });
     expect(heart).toBeInTheDocument();
   });
 
   it("Home hero has one descriptive h1", () => {
-    renderWithProviders(<Greeting theme={darkTheme} />);
+    renderWithProviders(<Greeting />);
     const h1 = screen.getByRole("heading", { level: 1 });
     expect(h1).toBeInTheDocument();
     expect(h1).toHaveTextContent(
@@ -63,7 +63,7 @@ describe("Accessibility — Semantic HTML & ARIA", () => {
   });
 
   it("Home outcomes render as a list", () => {
-    renderWithProviders(<MetricsStrip theme={darkTheme} />);
+    renderWithProviders(<MetricsStrip />);
     const list = document.querySelector("ul.metrics-strip");
     expect(list).toBeInTheDocument();
     const items = list.querySelectorAll("li");
@@ -83,7 +83,7 @@ describe("Accessibility — Semantic HTML & ARIA", () => {
           descriptions: ["Description"],
           color: "#000",
         }}
-        theme={darkTheme}
+       
       />
     );
     const link = screen.getByText("TestCo").closest("a");
@@ -110,7 +110,7 @@ describe("Accessibility — axe-core Scans", () => {
   });
 
   it("Footer has no critical accessibility violations", async () => {
-    const { container } = renderWithProviders(<Footer theme={darkTheme} />);
+    const { container } = renderWithProviders(<Footer />);
     const results = await axe(container, {
       rules: {
         region: { enabled: false },
@@ -123,7 +123,7 @@ describe("Accessibility — axe-core Scans", () => {
 
   it("Greeting section has no critical accessibility violations", async () => {
     const { container } = renderWithProviders(
-      <Greeting theme={darkTheme} />
+      <Greeting />
     );
     const results = await axe(container, {
       rules: {

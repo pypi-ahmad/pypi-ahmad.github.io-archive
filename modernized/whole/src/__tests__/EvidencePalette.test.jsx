@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import { Metric } from "../components/github/GitHubSummary";
 import { MetricsStrip } from "../components/ProfessionalWork/ProfessionalWork";
 import { homeMetrics } from "../data/homePage";
-import { lightTheme, darkTheme } from "../theme";
 import { renderWithProviders } from "../test/testUtils";
 
 describe("Evidence palette", () => {
@@ -16,14 +15,14 @@ describe("Evidence palette", () => {
     expect(screen.getByText("Public repositories I own")).toBeInTheDocument();
   });
 
-  it.each([lightTheme, darkTheme])("keeps $name result links distinct from numeric emphasis", theme => {
-    const { container } = renderWithProviders(<MetricsStrip theme={theme} />);
-    expect(container.querySelector(".metrics-strip")).toHaveStyle({ background: theme.evidenceSurface, borderColor: theme.evidenceBorder });
+  it("keeps result links distinct from numeric emphasis", () => {
+    const { container } = renderWithProviders(<MetricsStrip />);
+    expect(container.querySelector(".metrics-strip")).toHaveClass("fill-evidence", "border-evidence");
     for (const metric of homeMetrics) {
       const link = screen.getByRole("link", { name: `${metric.label}: ${metric.value}. Read the project story.` });
       expect(link).toHaveAttribute("href", metric.href);
-      expect(link.querySelector("strong")).toHaveStyle({ color: theme.evidenceText });
-      expect(link.querySelector(".metric-label")).toHaveStyle({ color: theme.accentSolid });
+      expect(link.querySelector("strong")).toHaveClass("text-evidence");
+      expect(link.querySelector(".metric-label")).toHaveClass("text-accent");
       expect(link).toHaveTextContent(metric.context);
     }
     expect(screen.getByText(/Reported team and system results from internal employer evaluations/)).toBeInTheDocument();

@@ -2,11 +2,11 @@ import React from "react";
 import { screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import Greeting from "../containers/greeting/Greeting";
-import { renderWithProviders, darkTheme } from "../test/testUtils";
+import { renderWithProviders } from "../test/testUtils";
 
 describe("Home hero", () => {
   it("states the role and working focus", () => {
-    renderWithProviders(<Greeting theme={darkTheme} />);
+    renderWithProviders(<Greeting />);
 
     expect(
       screen.getByRole("heading", {
@@ -26,7 +26,7 @@ describe("Home hero", () => {
   });
 
   it("renders selected work and contact actions", () => {
-    renderWithProviders(<Greeting theme={darkTheme} />);
+    renderWithProviders(<Greeting />);
 
     expect(screen.getByRole("link", { name: "View professional work" })).toHaveAttribute(
       "href",
@@ -42,7 +42,7 @@ describe("Home hero", () => {
   });
 
   it("does not render retired hero content", () => {
-    renderWithProviders(<Greeting theme={darkTheme} />);
+    renderWithProviders(<Greeting />);
     expect(screen.queryByText("Hello.")).not.toBeInTheDocument();
     expect(screen.queryByText("View Cover Letter")).not.toBeInTheDocument();
     expect(

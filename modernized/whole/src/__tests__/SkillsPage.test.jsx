@@ -1,15 +1,16 @@
 import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import PageChrome from "../shell/PageChrome";
 import SkillsPage from "../views/skills/SkillsPage";
 import { skillsPageData } from "../data/skills";
 import { homePageData } from "../data/homePage";
 import { experience } from "../data/experience";
 import { caseStudies } from "../data/caseStudies";
-import { renderWithProviders, darkTheme } from "../test/testUtils";
+import { renderWithProviders } from "../test/testUtils";
 
 describe("Skills with context", () => {
   it("orders sections and presents the lifecycle as a cross-project overview", () => {
-    renderWithProviders(<SkillsPage theme={darkTheme} />);
+    renderWithProviders(<PageChrome page="skills"><SkillsPage /></PageChrome>);
     expect(within(screen.getByRole("main")).getAllByRole("heading", { level: 2 }).map(node => node.textContent)).toEqual([
       "Core capabilities", "Tools in context", "Evidence in practice", "AI system lifecycle", "Currently exploring", "See the skills in working systems.",
     ]);
@@ -21,7 +22,7 @@ describe("Skills with context", () => {
   });
 
   it("renders every retained tool with context and a resolvable evidence destination", () => {
-    renderWithProviders(<SkillsPage theme={darkTheme} />);
+    renderWithProviders(<SkillsPage />);
     const stories = new Set([
       ...experience.sections[0].experiences[0].projectGroups.map(group => group.id),
       "warranty-processing",
@@ -45,7 +46,7 @@ describe("Skills with context", () => {
   });
 
   it("keeps seven learning areas distinct from demonstrated experience", () => {
-    renderWithProviders(<SkillsPage theme={darkTheme} />);
+    renderWithProviders(<SkillsPage />);
     const learning = within(screen.getByRole("region", { name: "Currently exploring" }));
     expect(learning.getByText(/as I learn forward-deployed engineering/)).toHaveTextContent(/learning interests, not production expertise/);
     expect(learning.getAllByRole("article")).toHaveLength(7);
@@ -59,7 +60,7 @@ describe("Skills with context", () => {
   });
 
   it("preserves capabilities, qualified outcomes, public projects, and contact actions", () => {
-    const { container } = renderWithProviders(<SkillsPage theme={darkTheme} />);
+    const { container } = renderWithProviders(<SkillsPage />);
     expect(container.querySelectorAll(".capability-card")).toHaveLength(5);
     expect(container.querySelectorAll(".skills-outcome-grid > li")).toHaveLength(5);
     expect(container.querySelectorAll(".skills-proof-grid .project-card")).toHaveLength(4);

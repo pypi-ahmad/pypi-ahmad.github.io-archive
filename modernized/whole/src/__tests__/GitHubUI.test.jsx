@@ -7,7 +7,7 @@ import {
   within,
 } from "@testing-library/react";
 import { axe } from "jest-axe";
-import { renderWithProviders, darkTheme } from "../test/testUtils";
+import { renderWithProviders } from "../test/testUtils";
 import { githubFixture } from "../test/githubFixture";
 import GitHubPage from "../views/github/GitHubPage";
 import GitHubPreview from "../components/github/GitHubPreview";
@@ -48,7 +48,7 @@ afterEach(() => vi.restoreAllMocks());
 
 describe("Native dashboard and history", () => {
   it("keeps four overview metrics and moves analytics and games into their views", async () => {
-    const { container } = renderWithProviders(<GitHubPage theme={darkTheme} />);
+    const { container } = renderWithProviders(<GitHubPage />);
     expect(
       screen.getByRole("heading", { level: 1, name: "GitHub statistics" }),
     ).toBeInTheDocument();
@@ -107,7 +107,7 @@ describe("Native dashboard and history", () => {
   it("shows loading and recoverable errors without invented metrics", () => {
     const retry = vi.fn();
     useDashboard.mockReturnValue({ data: null, status: "error", retry });
-    const { rerender } = renderWithProviders(<GitHubPage theme={darkTheme} />);
+    const { rerender } = renderWithProviders(<GitHubPage />);
     fireEvent.click(screen.getByRole("button", { name: "Retry GitHub data" }));
     expect(retry).toHaveBeenCalled();
     expect(screen.queryByText("Current streak")).not.toBeInTheDocument();

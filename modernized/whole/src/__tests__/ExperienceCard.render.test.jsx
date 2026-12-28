@@ -11,7 +11,7 @@ import React from "react";
 import { screen, within } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
 import ExperienceCard from "../components/experienceCard/ExperienceCard";
-import { renderWithProviders, darkTheme } from "../test/testUtils";
+import { renderWithProviders } from "../test/testUtils";
 import { experience } from "../data/experience";
 
 const mockExperience = {
@@ -31,7 +31,7 @@ const mockExperience = {
 describe("ExperienceCard — UI Rendering", () => {
   it("keeps each Deloitte metric and subproject within its own group", () => {
     const { container } = renderWithProviders(
-      <ExperienceCard experience={experience.sections[0].experiences[0]} theme={darkTheme} />
+      <ExperienceCard experience={experience.sections[0].experiences[0]} />
     );
     const groups = Array.from(container.querySelectorAll(".experience-project-group"));
     expect(groups).toHaveLength(4);
@@ -58,14 +58,14 @@ describe("ExperienceCard — UI Rendering", () => {
   });
   it("renders the job title", () => {
     renderWithProviders(
-      <ExperienceCard experience={mockExperience} theme={darkTheme} />
+      <ExperienceCard experience={mockExperience} />
     );
     expect(screen.getByText("AI and Data Science Engineer")).toBeInTheDocument();
   });
 
   it("renders the company name as a link", () => {
     renderWithProviders(
-      <ExperienceCard experience={mockExperience} theme={darkTheme} />
+      <ExperienceCard experience={mockExperience} />
     );
     const companyLink = screen.getByText("Deloitte");
     expect(companyLink.closest("a")).toHaveAttribute(
@@ -76,21 +76,21 @@ describe("ExperienceCard — UI Rendering", () => {
 
   it("renders the duration text", () => {
     renderWithProviders(
-      <ExperienceCard experience={mockExperience} theme={darkTheme} />
+      <ExperienceCard experience={mockExperience} />
     );
     expect(screen.getByText("July 2025 – Present")).toBeInTheDocument();
   });
 
   it("renders the location text", () => {
     renderWithProviders(
-      <ExperienceCard experience={mockExperience} theme={darkTheme} />
+      <ExperienceCard experience={mockExperience} />
     );
     expect(screen.getByText("Gurugram, India")).toBeInTheDocument();
   });
 
   it("renders description bullet points", () => {
     renderWithProviders(
-      <ExperienceCard experience={mockExperience} theme={darkTheme} />
+      <ExperienceCard experience={mockExperience} />
     );
     expect(
       screen.getByText(/high-precision Intelligent Document Processing/)

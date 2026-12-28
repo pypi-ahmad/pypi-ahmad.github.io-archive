@@ -4,17 +4,17 @@ import { describe, expect, it } from "vitest";
 import Architecture from "../components/Architecture/Architecture";
 import Experience from "../views/experience/Experience";
 import { architectures } from "../data/architectures";
-import { renderWithProviders, darkTheme } from "../test/testUtils";
+import { renderWithProviders } from "../test/testUtils";
 
 describe("Professional architecture summaries", () => {
   it("renders three systems with links to their actual Experience headings", () => {
-    const { unmount } = renderWithProviders(<Architecture theme={darkTheme} />);
+    const { unmount } = renderWithProviders(<Architecture />);
     expect(screen.getAllByRole("article")).toHaveLength(3);
     for (const system of architectures) {
       expect(screen.getByRole("link", { name: `Read ${system.title} engineering story` })).toHaveAttribute("href", `/experience#${system.id}`);
     }
     unmount();
-    const { container } = renderWithProviders(<Experience theme={darkTheme} />);
+    const { container } = renderWithProviders(<Experience />);
     for (const system of architectures) {
       const heading = container.querySelector(`#${system.id}`);
       expect(heading).toHaveAttribute("tabindex", "-1");
@@ -39,7 +39,7 @@ describe("Professional architecture summaries", () => {
   });
 
   it("keeps CLU beside FastAPI and out of the Functions offload path", () => {
-    renderWithProviders(<Architecture theme={darkTheme} />);
+    renderWithProviders(<Architecture />);
     const warranty = within(screen.getByRole("article", { name: "Warranty classification and NLP processing" }));
     expect(within(warranty.getByRole("list", { name: "NLP call from FastAPI" })).getByText("Azure CLU")).toBeInTheDocument();
     const offload = warranty.getByRole("list", { name: "Separate processing offload from FastAPI" });

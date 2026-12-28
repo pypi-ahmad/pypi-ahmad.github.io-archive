@@ -1,7 +1,7 @@
 import React from "react";
 import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { renderWithProviders, darkTheme } from "../test/testUtils";
+import { renderWithProviders } from "../test/testUtils";
 import Home from "../views/home/HomeComponent";
 import Experience from "../views/experience/Experience";
 import { careerProgression, careerStages } from "../data/experience";
@@ -16,7 +16,7 @@ describe("Career progression", () => {
   });
 
   it.each([["Experience", Experience]])("renders the same accessible progression on %s", (_, Page) => {
-    renderWithProviders(<Page theme={darkTheme} />);
+    renderWithProviders(<Page />);
     const section = screen.getByRole("region", { name: careerProgression.title });
     const scope = within(section);
     expect(scope.getByText(careerProgression.introduction)).toBeInTheDocument();
@@ -30,12 +30,12 @@ describe("Career progression", () => {
   });
 
   it("keeps the Home overview focused and the detailed progression on Experience", () => {
-    const { container } = renderWithProviders(<Home theme={darkTheme} />);
+    const { container } = renderWithProviders(<Home />);
     expect(container.querySelector("#architecture")).not.toBeInTheDocument();
     expect(screen.queryByRole("region", { name: careerProgression.title })).not.toBeInTheDocument();
   });
   it("places Experience progression after the unchanged roles", () => {
-    renderWithProviders(<Experience theme={darkTheme} />);
+    renderWithProviders(<Experience />);
     const section = screen.getByRole("region", { name: careerProgression.title });
     expect(within(section.previousElementSibling).getByRole("heading", { name: "Roles" })).toBeInTheDocument();
     expect(screen.getByText("Machine Learning Engineer Intern")).toBeInTheDocument();

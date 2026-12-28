@@ -11,9 +11,10 @@
  */
 import React from "react";
 import { screen } from "@testing-library/react";
-import { describe, it, expect, vi } from "vitest";
-import { renderWithProviders, darkTheme } from "../test/testUtils";
+import { describe, it, expect } from "vitest";
+import { renderWithProviders } from "../test/testUtils";
 
+import PageChrome from "../shell/PageChrome";
 import Home from "../views/home/HomeComponent.jsx";
 import Experience from "../views/experience/Experience.jsx";
 import Education from "../views/education/EducationComponent.jsx";
@@ -21,11 +22,10 @@ import Contact from "../views/contact/ContactComponent.jsx";
 import Projects from "../views/projects/Projects.jsx";
 import SkillsPage from "../views/skills/SkillsPage.jsx";
 
-const pageProps = { theme: darkTheme, setTheme: vi.fn() };
 
 describe("Page Rendering Smoke Tests", () => {
   it("Home page renders the AI engineering hero", () => {
-    renderWithProviders(<Home {...pageProps} />);
+    renderWithProviders(<Home />);
     expect(screen.getByRole("heading", {
       level: 1,
       name: "Production AI Engineer building healthcare and document AI systems.",
@@ -33,12 +33,12 @@ describe("Page Rendering Smoke Tests", () => {
   });
 
   it("Home page renders the working method", () => {
-    renderWithProviders(<Home {...pageProps} />);
+    renderWithProviders(<Home />);
     expect(screen.getByRole("heading", { level: 2, name: "How I work" })).toBeInTheDocument();
   });
 
   it("Experience page renders the experience heading", () => {
-    renderWithProviders(<Experience {...pageProps} />);
+    renderWithProviders(<Experience />);
     // "Experience" appears in both nav link and h1 — use heading role
     expect(
       screen.getByRole("heading", { level: 1, name: "LLM architectures and event-driven cloud systems." })
@@ -46,20 +46,20 @@ describe("Page Rendering Smoke Tests", () => {
   });
 
   it("Experience page renders grouped Deloitte context and outcomes", () => {
-    renderWithProviders(<Experience {...pageProps} />);
+    renderWithProviders(<Experience />);
     expect(screen.getAllByRole("heading", { name: "Project context" })).toHaveLength(1);
     expect(screen.getAllByRole("heading", { name: "My contributions" })).toHaveLength(4);
     expect(screen.getAllByRole("heading", { name: "Reported results" })).toHaveLength(4);
   });
 
   it("Experience page uses the current Deloitte role and scope note", () => {
-    renderWithProviders(<Experience {...pageProps} />);
+    renderWithProviders(<Experience />);
     expect(screen.getByText("AI & Data Science Engineer")).toBeInTheDocument();
     expect(screen.getAllByText(/team and system results from internal employer evaluations/i)).toHaveLength(2);
   });
 
   it("Education page renders the AI engineering education heading", () => {
-    renderWithProviders(<Education {...pageProps} />);
+    renderWithProviders(<Education />);
     expect(
       screen.getByRole("heading", {
         level: 1,
@@ -69,25 +69,25 @@ describe("Page Rendering Smoke Tests", () => {
   });
 
   it("Education page renders the credential positioning", () => {
-    renderWithProviders(<Education {...pageProps} />);
+    renderWithProviders(<Education />);
     expect(screen.getByText("Education & credentials")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Professional certifications" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "Course certificates" })).toBeInTheDocument();
   });
 
   it("Contact page renders its contact-first hero", () => {
-    renderWithProviders(<Contact {...pageProps} />);
+    renderWithProviders(<Contact />);
     // The contact section title from contact.js data
     expect(screen.getByRole("heading", { level: 1, name: "Discuss a production AI role or project." })).toBeInTheDocument();
   });
 
   it("Contact page renders the email action", () => {
-    renderWithProviders(<Contact {...pageProps} />);
+    renderWithProviders(<Contact />);
     expect(screen.getByRole("link", { name: "Email me" })).toHaveAttribute("href", "mailto:ahmad.iiitk@gmail.com");
   });
 
   it("Contact page omits the channel introduction", () => {
-    const { container } = renderWithProviders(<Contact {...pageProps} />);
+    const { container } = renderWithProviders(<Contact />);
 
     expect(
       screen.queryByText(
@@ -98,25 +98,25 @@ describe("Page Rendering Smoke Tests", () => {
   });
 
   it("Contact page removes the featured open-source section", () => {
-    renderWithProviders(<Contact {...pageProps} />);
+    renderWithProviders(<Contact />);
     expect(screen.queryByText("Featured Open Source")).not.toBeInTheDocument();
     expect(screen.queryByRole("link", { name: /LoRA Fine-tune Studio/ })).not.toBeInTheDocument();
   });
 
   it("Projects page renders 'Projects' heading", () => {
-    renderWithProviders(<Projects {...pageProps} />);
+    renderWithProviders(<Projects />);
     expect(
       screen.getByRole("heading", { level: 1, name: "Projects" })
     ).toBeInTheDocument();
   });
 
   it("Projects page renders the recent-projects section", () => {
-    renderWithProviders(<Projects {...pageProps} />);
+    renderWithProviders(<Projects />);
     expect(screen.getByRole("heading", { level: 2, name: "More projects" })).toBeInTheDocument();
   });
 
   it("Home page renders the top four featured projects", () => {
-    renderWithProviders(<Home {...pageProps} />);
+    renderWithProviders(<Home />);
     expect(screen.getByRole("heading", { level: 2, name: "Selected projects" })).toBeInTheDocument();
     expect(screen.getByText("LoRA Fine-tune Studio")).toBeInTheDocument();
     expect(screen.getByText("Natural Language to SQL Agent")).toBeInTheDocument();
@@ -124,7 +124,7 @@ describe("Page Rendering Smoke Tests", () => {
   });
 
   it("Skills page renders the contextual-skills heading", () => {
-    renderWithProviders(<SkillsPage {...pageProps} />);
+    renderWithProviders(<SkillsPage />);
     expect(
       screen.getByRole("heading", { level: 1, name: "Skills, with context." })
     ).toBeInTheDocument();
@@ -132,12 +132,12 @@ describe("Page Rendering Smoke Tests", () => {
 
   it("Every page renders the Footer with attribution", () => {
     // Test with Home page — Footer is a child component
-    renderWithProviders(<Home {...pageProps} />);
+    renderWithProviders(<PageChrome page="home"><Home /></PageChrome>);
     expect(screen.getByText(/Made with/)).toBeInTheDocument();
   });
 
   it("Every page renders the Header with logo", () => {
-    renderWithProviders(<Home {...pageProps} />);
+    renderWithProviders(<PageChrome page="home"><Home /></PageChrome>);
     expect(screen.getByText("ahmad.m()")).toBeInTheDocument();
   });
 });

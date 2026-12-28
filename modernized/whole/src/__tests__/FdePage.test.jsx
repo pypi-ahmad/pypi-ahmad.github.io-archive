@@ -7,11 +7,11 @@ import { fdePageData } from "../data/fde";
 import { skillsPageData } from "../data/skills";
 import { experience } from "../data/experience";
 import { caseStudies } from "../data/caseStudies";
-import { renderWithProviders, darkTheme } from "../test/testUtils";
+import { renderWithProviders } from "../test/testUtils";
 
 describe("FDE foundations and learning", () => {
   it("shows nine evidence-backed capabilities without completion claims", () => {
-    renderWithProviders(<FdePage theme={darkTheme} />);
+    renderWithProviders(<FdePage />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(fdePageData.title);
     expect(screen.getAllByRole("article")).toHaveLength(9);
     expect(screen.getByText(/not completed FDE milestones/)).toBeInTheDocument();
@@ -33,7 +33,7 @@ describe("FDE foundations and learning", () => {
   });
 
   it("reuses the learning titles without duplicating the full Skills toolkit", () => {
-    renderWithProviders(<FdePage theme={darkTheme} />);
+    renderWithProviders(<FdePage />);
     const learning = within(screen.getByRole("region", { name: "Learning direction" }));
     expect(learning.getAllByRole("listitem").map(node => node.textContent)).toEqual(skillsPageData.learning.map(area => area.title));
     expect(learning.getByText(/do not represent production expertise/)).toBeInTheDocument();

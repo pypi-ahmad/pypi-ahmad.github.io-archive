@@ -7,11 +7,11 @@ import StudyResourcesPage from "../views/studyResources/StudyResourcesPage";
 import PageShell from "../shell/PageShell";
 import { routes } from "../routes";
 import { studyResourcesPageData } from "../data/studyResources";
-import { renderWithProviders, darkTheme } from "../test/testUtils";
+import { renderWithProviders } from "../test/testUtils";
 
 describe("Study resources page", () => {
   it("lists the four exams with their Udemy and Topmate links", () => {
-    renderWithProviders(<StudyResourcesPage theme={darkTheme} />);
+    renderWithProviders(<StudyResourcesPage />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(studyResourcesPageData.title);
     expect(screen.getAllByRole("article")).toHaveLength(4);
     for (const exam of studyResourcesPageData.exams) {
@@ -37,7 +37,7 @@ describe("Study resources page", () => {
   });
 
   it("helps visitors choose an exam and compare the two formats", () => {
-    renderWithProviders(<StudyResourcesPage theme={darkTheme} />);
+    renderWithProviders(<StudyResourcesPage />);
     expect(screen.getAllByRole("article").map(card => within(card).getByRole("heading").textContent)).toEqual([
       "Claude Certified Associate - Foundations", "Claude Certified Developer - Foundations",
       "Claude Certified Architect - Foundations", "Claude Certified Architect - Professional",
@@ -57,7 +57,7 @@ describe("Study resources page", () => {
   });
 
   it("derives the totals from the exam data", () => {
-    renderWithProviders(<StudyResourcesPage theme={darkTheme} />);
+    renderWithProviders(<StudyResourcesPage />);
     const totals = within(screen.getByRole("list", { name: "Totals across the four exams" }));
     expect(totals.getByText("20 practice tests")).toBeInTheDocument();
     expect(totals.getByText("1,180 questions")).toBeInTheDocument();
@@ -65,7 +65,7 @@ describe("Study resources page", () => {
   });
 
   it("states independence, AI assistance, and the practice-target caveat", () => {
-    renderWithProviders(<StudyResourcesPage theme={darkTheme} />);
+    renderWithProviders(<StudyResourcesPage />);
     expect(screen.getByText(/used AI to help prepare these questions, directing the work and reviewing the results/)).toBeInTheDocument();
     expect(screen.getByText(/not affiliated with or endorsed by Anthropic/)).toBeInTheDocument();
     expect(screen.getByText(/practice target/)).toBeInTheDocument();

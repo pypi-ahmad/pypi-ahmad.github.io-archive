@@ -3,7 +3,7 @@ import { screen, within } from "@testing-library/react";
 import { axe, toHaveNoViolations } from "jest-axe";
 import { describe, expect, it } from "vitest";
 import Education from "../views/education/EducationComponent";
-import { renderWithProviders, darkTheme } from "../test/testUtils";
+import { renderWithProviders } from "../test/testUtils";
 
 expect.extend(toHaveNoViolations);
 
@@ -53,7 +53,7 @@ const expectedProfessionalSkills = [
 
 describe("Education page", () => {
   it("renders the recruiter-focused proof-sheet hero", () => {
-    renderWithProviders(<Education theme={darkTheme} />);
+    renderWithProviders(<Education />);
 
     expect(screen.getByText("Education & credentials")).toBeInTheDocument();
     expect(screen.getByRole("heading", {
@@ -63,7 +63,7 @@ describe("Education page", () => {
   });
 
   it("renders both degrees in order", () => {
-    const { container } = renderWithProviders(<Education theme={darkTheme} />);
+    const { container } = renderWithProviders(<Education />);
     const degreeNames = Array.from(container.querySelectorAll(".degree-card h3"))
       .map(node => node.textContent);
 
@@ -74,7 +74,7 @@ describe("Education page", () => {
   });
 
   it("features professional certifications and Google Cloud skill badges before the thirteen course certificates", () => {
-    const { container } = renderWithProviders(<Education theme={darkTheme} />);
+    const { container } = renderWithProviders(<Education />);
     const professionalSection = container.querySelector("#professional-certification");
     const skillBadgeSection = container.querySelector("#google-cloud-skill-badges");
     const courseSection = container.querySelector("#certs");
@@ -117,7 +117,7 @@ describe("Education page", () => {
   });
 
   it("groups credentials in recruiter-priority order", () => {
-    const { container } = renderWithProviders(<Education theme={darkTheme} />);
+    const { container } = renderWithProviders(<Education />);
     const categoryNames = Array.from(
       container.querySelectorAll(".certification-group-heading h3")
     ).map(node => node.textContent);
@@ -126,7 +126,7 @@ describe("Education page", () => {
   });
 
   it("shows Anthropic credential evidence separately from course certificates", () => {
-    const { container } = renderWithProviders(<Education theme={darkTheme} />);
+    const { container } = renderWithProviders(<Education />);
     const professionalSection = container.querySelector("#professional-certification");
     const anthropicGroup = container.querySelector(".certification-group");
     const professionalLinks = within(professionalSection).getAllByRole("link");
@@ -192,7 +192,7 @@ describe("Education page", () => {
   });
 
   it("shows Google Cloud credential evidence separately from course certificates", () => {
-    const { container } = renderWithProviders(<Education theme={darkTheme} />);
+    const { container } = renderWithProviders(<Education />);
     const professionalSection = container.querySelector("#professional-certification");
     const skillBadgeSection = container.querySelector("#google-cloud-skill-badges");
     const partnerCard = within(professionalSection).getByRole("heading", {
@@ -233,7 +233,7 @@ describe("Education page", () => {
   });
 
   it("links education to applied project work", () => {
-    renderWithProviders(<Education theme={darkTheme} />);
+    renderWithProviders(<Education />);
     expect(screen.getByRole("link", { name: "View projects" })).toHaveAttribute(
       "href",
       "/projects"
@@ -241,7 +241,7 @@ describe("Education page", () => {
   });
 
   it("has no automated accessibility violations", async () => {
-    const { container } = renderWithProviders(<Education theme={darkTheme} />);
+    const { container } = renderWithProviders(<Education />);
     const results = await axe(container, {
       rules: { "color-contrast": { enabled: false } },
     });

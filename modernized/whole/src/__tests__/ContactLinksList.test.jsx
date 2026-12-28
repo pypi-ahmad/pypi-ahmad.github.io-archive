@@ -1,12 +1,12 @@
 import React from "react";
 import { screen } from "@testing-library/react";
 import { describe, it, expect } from "vitest";
-import { renderWithProviders, darkTheme, lightTheme } from "../test/testUtils";
+import { renderWithProviders } from "../test/testUtils";
 import ContactLinksList from "../components/socialMedia/ContactLinksList";
 
 describe("ContactLinksList Component", () => {
   it("renders all 8 configured contact channels in the requested order", () => {
-    renderWithProviders(<ContactLinksList theme={darkTheme} />);
+    renderWithProviders(<ContactLinksList />);
 
     expect(screen.getAllByRole("link").map(link => link.getAttribute("aria-label"))).toEqual([
       "Email",
@@ -60,7 +60,7 @@ describe("ContactLinksList Component", () => {
   });
 
   it("renders custom icons from /contacts-icons/ for all 7 icon platforms", () => {
-    const { container } = renderWithProviders(<ContactLinksList theme={darkTheme} />);
+    const { container } = renderWithProviders(<ContactLinksList />);
 
     const images = container.querySelectorAll(".contact-links-icon-img");
     const srcList = Array.from(images).map(img => img.getAttribute("src"));
@@ -75,7 +75,7 @@ describe("ContactLinksList Component", () => {
   });
 
   it("applies the invert filter class only to GitHub in dark mode", () => {
-    const { container } = renderWithProviders(<ContactLinksList theme={darkTheme} />);
+    const { container } = renderWithProviders(<ContactLinksList />);
 
     const invertedImages = container.querySelectorAll(
       ".contact-links-icon-img--invert"
@@ -91,7 +91,7 @@ describe("ContactLinksList Component", () => {
   });
 
   it("does not apply invert filter in light mode", () => {
-    const { container } = renderWithProviders(<ContactLinksList theme={lightTheme} />);
+    const { container } = renderWithProviders(<ContactLinksList />, { theme: "light" });
 
     const invertedImages = container.querySelectorAll(
       ".contact-links-icon-img--invert"
@@ -100,7 +100,7 @@ describe("ContactLinksList Component", () => {
   });
 
   it("renders all configured contact descriptions", () => {
-    renderWithProviders(<ContactLinksList theme={darkTheme} />);
+    renderWithProviders(<ContactLinksList />);
 
     const descriptions = [
       "Send me an email",
@@ -119,7 +119,7 @@ describe("ContactLinksList Component", () => {
   });
 
   it("renders Signal with the standard social-media card structure", () => {
-    renderWithProviders(<ContactLinksList theme={darkTheme} />);
+    renderWithProviders(<ContactLinksList />);
 
     const signal = screen.getByRole("link", { name: "Signal" });
     expect(signal.querySelector(".contact-links-icon-img")).toHaveAttribute(
@@ -133,7 +133,7 @@ describe("ContactLinksList Component", () => {
   });
 
   it("keeps the email destination while hiding the address from visible text", () => {
-    renderWithProviders(<ContactLinksList theme={darkTheme} />);
+    renderWithProviders(<ContactLinksList />);
 
     const email = screen.getByRole("link", { name: "Email" });
     expect(email).toHaveAttribute("href", "mailto:ahmad.iiitk@gmail.com");

@@ -2,13 +2,14 @@ import React from "react";
 import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import ProfessionalWork, { MetricsStrip } from "../components/ProfessionalWork/ProfessionalWork";
+import PageChrome from "../shell/PageChrome";
 import Home from "../views/home/HomeComponent";
 import { homeMetrics, featuredProfessionalProjects } from "../data/homePage";
-import { renderWithProviders, darkTheme } from "../test/testUtils";
+import { renderWithProviders } from "../test/testUtils";
 
 describe("Home professional evidence", () => {
   it("keeps all four metric qualifications visible and links to the right stories", () => {
-    renderWithProviders(<MetricsStrip theme={darkTheme} />);
+    renderWithProviders(<MetricsStrip />);
     expect(screen.getAllByRole("listitem")).toHaveLength(4);
     for (const metric of homeMetrics) {
       expect(screen.getByText(metric.value)).toBeInTheDocument();
@@ -19,7 +20,7 @@ describe("Home professional evidence", () => {
   });
 
   it("renders three professional summaries with labelled personal contributions", () => {
-    renderWithProviders(<ProfessionalWork theme={darkTheme} />);
+    renderWithProviders(<ProfessionalWork />);
     expect(screen.getAllByRole("article")).toHaveLength(3);
     for (const project of featuredProfessionalProjects) {
       const card = within(screen.getByRole("article", { name: project.title }));
@@ -31,10 +32,10 @@ describe("Home professional evidence", () => {
   });
 
   it("places four selected projects before professional evidence", () => {
-    const { container } = renderWithProviders(<Home theme={darkTheme} />);
+    const { container } = renderWithProviders(<PageChrome page="home"><Home /></PageChrome>);
     const main = container.querySelector("main");
     expect(Array.from(main.children).slice(0, 4).map(node => node.id || node.className)).toEqual([
-      "greeting", "selected-work", "professional-work", "metrics-section",
+      "greeting", "selected-work", "professional-work", "metrics-section text-secondary",
     ]);
     expect(container.querySelectorAll("#greeting .outcome-card")).toHaveLength(0);
     expect(container.querySelectorAll("#selected-work .project-card")).toHaveLength(4);

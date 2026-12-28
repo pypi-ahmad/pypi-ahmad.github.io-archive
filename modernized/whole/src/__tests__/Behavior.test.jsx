@@ -13,7 +13,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, it, expect, beforeEach } from "vitest";
 import Header from "../components/header/Header";
 import Greeting from "../containers/greeting/Greeting";
-import { renderWithProviders, darkTheme, lightTheme } from "../test/testUtils";
+import { renderWithProviders } from "../test/testUtils";
 
 async function openHeaderMenu(user) {
   await user.click(
@@ -110,7 +110,7 @@ describe("Header — Theme Toggle Behavior", () => {
 // ────────────────────────────────────────────────────────
 describe("Home hero CTA behavior", () => {
   it("contact action points to /contact", () => {
-    renderWithProviders(<Greeting theme={darkTheme} />);
+    renderWithProviders(<Greeting />);
     expect(screen.getByRole("link", { name: "Contact me" })).toHaveAttribute(
       "href",
       "/contact",
@@ -118,7 +118,7 @@ describe("Home hero CTA behavior", () => {
   });
 
   it("selected-work action points to the project section", () => {
-    renderWithProviders(<Greeting theme={darkTheme} />);
+    renderWithProviders(<Greeting />);
     expect(
       screen.getByRole("link", { name: "View professional work" }),
     ).toHaveAttribute("href", "#professional-work");

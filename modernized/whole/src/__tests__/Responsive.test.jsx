@@ -19,7 +19,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import Header from "../components/header/Header";
 import Greeting from "../containers/greeting/Greeting";
-import { renderWithProviders, darkTheme } from "../test/testUtils";
+import { renderWithProviders } from "../test/testUtils";
 
 describe("Responsiveness — Hamburger Menu Structure", () => {
   it("renders the hamburger menu button", () => {
@@ -164,14 +164,14 @@ describe("Responsiveness — Layout Structure Assertions", () => {
   });
 
   it("Greeting section has the greet-main container", () => {
-    renderWithProviders(<Greeting theme={darkTheme} />);
+    renderWithProviders(<Greeting />);
     const greetDiv = document.getElementById("greeting");
     expect(greetDiv).toBeInTheDocument();
     expect(greetDiv).toHaveClass("greet-main");
   });
 
   it("Outcome list has no default list style", () => {
-    renderWithProviders(<MetricsStrip theme={darkTheme} />);
+    renderWithProviders(<MetricsStrip />);
     const bulletList = document.querySelector(".metrics-strip");
     expect(bulletList).toBeInTheDocument();
     expect(bulletList).toHaveStyle({ listStyle: "none" });
