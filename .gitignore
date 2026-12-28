@@ -86,3 +86,9 @@ _embed_cache/
 **/_embed_cache/
 # <<< Codex Local Ignore (env/venv/cache/artifacts) <<<
 .vercel
+
+# Astro port workspace
+/modernized/*/node_modules
+/modernized/*/dist
+/modernized/*/.astro
+/modernized/*/coverage
