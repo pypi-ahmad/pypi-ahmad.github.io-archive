@@ -8,7 +8,6 @@
 .hero-copy {
   position: relative;
   isolation: isolate;
-  padding-bottom: 1rem;
 }
 
 .hero-atmosphere { display: none; }
