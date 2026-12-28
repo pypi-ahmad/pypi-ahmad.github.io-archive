@@ -1,6 +1,13 @@
 import { Link } from "../../lib/router";
 import "./NotFound.css";
 
+// Dead ends should lead somewhere: the three pages a visitor most likely wanted.
+const shortcuts = [
+  ["/projects", "Projects"],
+  ["/experience", "Experience"],
+  ["/contact", "Contact"],
+];
+
 function NotFound() {
   return (
     <>
@@ -15,7 +22,7 @@ function NotFound() {
           Page not found
         </h1>
         <p className="not-found-description text-secondary">
-          This page does not exist or has moved. Return home to explore the portfolio.
+          This page does not exist or has moved. Return home, or go straight to the work.
         </p>
         <div className="not-found-actions motion-fade" data-motion="fade">
           <Link
@@ -25,6 +32,15 @@ function NotFound() {
             Return home
           </Link>
         </div>
+        <ul className="not-found-shortcuts" aria-label="Popular pages">
+          {shortcuts.map(([to, label]) => (
+            <li key={to}>
+              <Link to={to} className="text-accent">
+                {label}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   );
