@@ -1,5 +1,6 @@
 .metrics-section, .professional-section { width: min(var(--container-max-width), calc(100% - (var(--page-gutter) * 2))); margin-inline: auto; overflow-wrap: anywhere; }
-.metrics-section { padding-block-start: var(--section-spacing); }
+/* The strip is the evidence for the work above it, so it sits closer than a new section would. */
+.metrics-section { padding-block-start: 2rem; }
 .metrics-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; padding: 0; margin: 0; border: 1px solid; border-radius: var(--surface-radius); }
 .metrics-strip li { min-width: 0; }
 .metrics-strip li + li { border-inline-start: 1px solid var(--border); }

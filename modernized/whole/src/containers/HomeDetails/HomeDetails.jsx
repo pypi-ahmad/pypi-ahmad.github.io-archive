@@ -7,7 +7,8 @@ import { revealMotion } from "../../themeMotion";
 const Container = styled.section`
   width: min(var(--container-max-width), calc(100% - (var(--page-gutter) * 2)));
   margin: 0 auto;
-  padding-block-start: var(--section-spacing);
+  /* A new topic after the evidence block: more air than the 1x section gap. */
+  padding-block-start: calc(var(--section-spacing) * 1.5);
 `;
 
 const Method = styled(motion.div)`
