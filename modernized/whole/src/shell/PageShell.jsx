@@ -16,21 +16,12 @@ import PageChrome from "./PageChrome";
 import { GlobalStyles } from "../global";
 import { settings } from "../portfolio";
 import { ThemeControllerProvider } from "../themeController";
+import { loaders } from "./loaders";
 
 /** Page components by route `page` key; src/routes.js is the source of the keys. */
-export const pages = {
-  home: lazy(() => import("../views/home/HomeComponent")),
-  splash: lazy(() => import("../views/splash/Splash")),
-  education: lazy(() => import("../views/education/EducationComponent")),
-  experience: lazy(() => import("../views/experience/Experience")),
-  contact: lazy(() => import("../views/contact/ContactComponent")),
-  projects: lazy(() => import("../views/projects/Projects")),
-  skills: lazy(() => import("../views/skills/SkillsPage")),
-  fde: lazy(() => import("../views/fde/FdePage")),
-  studyResources: lazy(() => import("../views/studyResources/StudyResourcesPage")),
-  github: lazy(() => import("../views/github/GitHubPage")),
-  notFound: lazy(() => import("../views/notFound/NotFound")),
-};
+export const pages = Object.fromEntries(
+  Object.entries(loaders).map(([key, load]) => [key, lazy(load)]),
+);
 
 const loadingStyle = {
   minHeight: "100vh",
