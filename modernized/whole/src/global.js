@@ -292,6 +292,13 @@ export const GlobalStyles = createGlobalStyle`
     transform: none !important;
   }
 
+  /* The theme switch is a clip-path wipe driven from themeController; drop the default cross-fade. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
   .motion-fade {
     animation: motion-fade-in 250ms ease-out both;
   }

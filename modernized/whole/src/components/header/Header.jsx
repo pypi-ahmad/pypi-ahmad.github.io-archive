@@ -84,8 +84,8 @@ export default function Header() {
       className="change-theme-btn"
       type="button"
       aria-label={`Switch to ${themeMode === "dark" ? "light" : "dark"} mode`}
-      onClick={() => {
-        toggleMode();
+      onClick={(event) => {
+        toggleMode(event.currentTarget);
         setIsMenuOpen(false);
       }}
     >

@@ -53,3 +53,43 @@ it("restores transitions even when rapid toggles leave the mode unchanged", () =
   expect(overrides()).toHaveLength(0);
   expect(frames.size).toBe(0);
 });
+
+it("wipes the new theme out from the toggle when View Transitions are available", async () => {
+  const animate = vi.fn();
+  const startViewTransition = vi.fn((update) => {
+    update();
+    return { ready: Promise.resolve() };
+  });
+  document.startViewTransition = startViewTransition;
+  document.documentElement.animate = animate;
+  vi.spyOn(window, "matchMedia").mockReturnValue({ matches: false });
+  function Wipe() {
+    const { toggleMode, themeMode } = useThemeController();
+    return <button onClick={(event) => toggleMode(event.currentTarget)}>{themeMode}</button>;
+  }
+  renderWithProviders(<Wipe />);
+  fireEvent.click(screen.getByRole("button", { name: "dark" }));
+  await act(async () => {});
+  expect(startViewTransition).toHaveBeenCalledOnce();
+  expect(screen.getByRole("button", { name: "light" })).toBeInTheDocument();
+  expect(animate).toHaveBeenCalledWith(
+    { clipPath: [expect.stringMatching(/^circle\(0 at /), expect.stringMatching(/^circle\(.+px at /)] },
+    expect.objectContaining({ pseudoElement: "::view-transition-new(root)" }),
+  );
+  delete document.startViewTransition;
+  delete document.documentElement.animate;
+});
+
+it("switches instantly under reduced motion even when View Transitions exist", () => {
+  document.startViewTransition = vi.fn();
+  vi.spyOn(window, "matchMedia").mockReturnValue({ matches: true });
+  function Wipe() {
+    const { toggleMode, themeMode } = useThemeController();
+    return <button onClick={(event) => toggleMode(event.currentTarget)}>{themeMode}</button>;
+  }
+  renderWithProviders(<Wipe />);
+  fireEvent.click(screen.getByRole("button", { name: "dark" }));
+  expect(document.startViewTransition).not.toHaveBeenCalled();
+  expect(screen.getByRole("button", { name: "light" })).toBeInTheDocument();
+  delete document.startViewTransition;
+});

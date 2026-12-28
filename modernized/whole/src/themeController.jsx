@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { flushSync } from "react-dom";
 import { ThemeProvider } from "styled-components";
 import { DEFAULT_THEME_MODE, resolveTheme } from "./theme";
 
@@ -47,6 +48,39 @@ function getInitialThemeMode(initialThemeMode) {
   }
 
   return parseStoredThemeMode(window.localStorage.getItem(THEME_STORAGE_KEY));
+}
+
+// The new theme wipes out from the toggle (clip-path over a View Transition).
+// shortcut: no origin, no API support or reduced motion all fall back to the plain instant swap.
+function wipeThemeFrom(origin, update) {
+  if (
+    !origin ||
+    !document.startViewTransition ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    update();
+    return;
+  }
+  const box = origin.getBoundingClientRect();
+  const x = box.left + box.width / 2;
+  const y = box.top + box.height / 2;
+  const radius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y),
+  );
+  document
+    .startViewTransition(() => flushSync(update))
+    .ready.then(() =>
+      document.documentElement.animate(
+        { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        {
+          duration: 600,
+          easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+          pseudoElement: "::view-transition-new(root)",
+        },
+      ),
+    )
+    .catch(() => {}); // a newer toggle skips this transition; the theme still applies
 }
 
 export function ThemeControllerProvider({
@@ -109,8 +143,10 @@ export function ThemeControllerProvider({
   }, [themeMode]);
 
   const value = useMemo(() => {
-    function toggleMode() {
-      applyMode((currentMode) => (currentMode === "light" ? "dark" : "light"));
+    function toggleMode(origin) {
+      wipeThemeFrom(origin, () =>
+        applyMode((currentMode) => (currentMode === "light" ? "dark" : "light")),
+      );
     }
 
     return {
