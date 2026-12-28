@@ -38,7 +38,7 @@
 
 .cert-card__issuer {
   margin: 0 0 0.65rem;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -96,7 +96,7 @@
 
 .cert-card__skills-label {
   margin: 1rem 0 0;
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -108,7 +108,7 @@
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--surface-card);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   line-height: 1.4;
 }
 

@@ -156,7 +156,3 @@
     transform: none;
   }
 }
-
-@media (max-width: 480px) {
-  .education-hero h1 { line-height: 1.4; }
-}

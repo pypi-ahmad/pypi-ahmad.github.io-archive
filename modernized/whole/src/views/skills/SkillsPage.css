@@ -140,7 +140,3 @@
   .skills-cta-actions { flex-direction: column; }
   .skills-cta-actions a { box-sizing: border-box; text-align: center; }
 }
-
-@media (max-width: 480px) {
-  .skills-hero h1 { line-height: 1.4; }
-}

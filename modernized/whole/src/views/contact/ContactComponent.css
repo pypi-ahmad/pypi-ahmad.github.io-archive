@@ -92,7 +92,3 @@
     width: 100%;
   }
 }
-
-@media (max-width: 480px) {
-  .contact-hero h1 { line-height: 1.4; }
-}
