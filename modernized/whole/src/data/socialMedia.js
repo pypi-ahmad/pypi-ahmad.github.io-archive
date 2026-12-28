@@ -19,7 +19,7 @@ export const socialMediaLinks = {
   telegram: "https://t.me/dataintuitionist",
   telegramDesc: "Connect with me on Telegram",
   instagram: "https://www.instagram.com/dataintuitionist/",
-  instagramDesc: "Connect with me on instagram",
+  instagramDesc: "Connect with me on Instagram",
   facebook: "https://www.facebook.com/dataintuitionist/",
   facebookDesc: "Connect with me on Facebook",
   gmail: "ahmad.iiitk@gmail.com",

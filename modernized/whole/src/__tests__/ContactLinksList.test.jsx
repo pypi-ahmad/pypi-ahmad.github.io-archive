@@ -109,7 +109,7 @@ describe("ContactLinksList Component", () => {
       "Connect with me on Signal",
       "Connect with me on Telegram",
       "Connect with me on X",
-      "Connect with me on instagram",
+      "Connect with me on Instagram",
       "Connect with me on Facebook",
     ];
 
