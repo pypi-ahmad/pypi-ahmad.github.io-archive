@@ -87,6 +87,25 @@
   outline-offset: 3px;
 }
 
+/* The one authored moment: the headline comes into focus as the copy beneath it arrives.
+   Opacity stays at 1, so the name is readable and paints at once even if the animation never runs. */
+@media (prefers-reduced-motion: no-preference) {
+  .greet-main .greeting-text {
+    animation: hero-focus 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes hero-focus {
+    from {
+      filter: blur(8px);
+      transform: translateY(0.4em);
+    }
+    to {
+      filter: blur(0);
+      transform: none;
+    }
+  }
+}
+
 @media (max-width: 768px) {
   .hero-atmosphere::before,
   .hero-atmosphere::after {
