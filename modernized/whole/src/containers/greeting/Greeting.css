@@ -25,11 +25,6 @@
 
 .hero-eyebrow {
   margin: 0 0 1.5rem;
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-family: var(--mono-font-family);
   text-wrap: balance;
 }
 
@@ -56,7 +51,6 @@
 }
 
 .button {
-  padding: 0.75rem 1.2rem;
   border: 1px solid;
   font-size: 0.95rem;
 }

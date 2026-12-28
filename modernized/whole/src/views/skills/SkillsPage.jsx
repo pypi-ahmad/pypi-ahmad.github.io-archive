@@ -17,7 +17,7 @@ export default function SkillsPage() {
         className="skills-hero panel panel--hero"
         aria-labelledby="skills-title"
       >
-        <motion.p {...revealMotion(0, true)} className="skills-eyebrow text-secondary">
+        <motion.p {...revealMotion(0, true)} className="eyebrow skills-eyebrow text-secondary">
           {skillsPageData.eyebrow}
         </motion.p>
         <h1 id="skills-title" className="text-primary">
@@ -139,10 +139,10 @@ export default function SkillsPage() {
           </p>
         </div>
         <div className="skills-cta-actions">
-          <Link to="/projects" className="fill-accent text-on-accent">
+          <Link to="/projects" className="action fill-accent text-on-accent">
             View projects
           </Link>
-          <Link to="/contact" className="text-primary border-soft">
+          <Link to="/contact" className="action text-primary border-soft">
             Contact me
           </Link>
         </div>

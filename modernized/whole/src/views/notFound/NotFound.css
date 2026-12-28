@@ -38,7 +38,6 @@
 }
 
 .not-found-link {
-  padding: 0.85rem 1.4rem;
   border-radius: var(--control-radius);
   font-size: 1rem;
   box-sizing: border-box;

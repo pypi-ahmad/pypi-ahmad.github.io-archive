@@ -14,7 +14,7 @@ export default function Experience() {
         className="experience-hero panel panel--hero"
         aria-labelledby="experience-title"
       >
-        <motion.p {...revealMotion(0, true)} className="experience-eyebrow text-secondary">
+        <motion.p {...revealMotion(0, true)} className="eyebrow experience-eyebrow text-secondary">
           {experience.eyebrow}
         </motion.p>
         <h1 id="experience-title" className="text-primary">{experience.title}</h1>

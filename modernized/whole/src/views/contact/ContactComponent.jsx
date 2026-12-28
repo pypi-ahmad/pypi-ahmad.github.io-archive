@@ -24,7 +24,7 @@ function Contact() {
         className="contact-hero panel panel--hero"
         aria-labelledby="contact-title"
       >
-        <motion.p {...revealMotion(0, true)} className="contact-eyebrow text-secondary">
+        <motion.p {...revealMotion(0, true)} className="eyebrow contact-eyebrow text-secondary">
           {ContactData.eyebrow}
         </motion.p>
         <h1 id="contact-title" className="text-primary">

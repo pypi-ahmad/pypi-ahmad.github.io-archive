@@ -38,7 +38,7 @@ function Certifications() {
         aria-labelledby="professional-certification-title"
       >
         <motion.div {...revealMotion()} className="education-section-heading">
-          <p className="education-section-label text-secondary">
+          <p className="eyebrow education-section-label text-secondary">
             Featured achievements
           </p>
           <h2
@@ -69,7 +69,7 @@ function Certifications() {
         aria-labelledby="google-cloud-skill-badges-title"
       >
         <motion.div {...revealMotion()} className="education-section-heading">
-          <p className="education-section-label text-secondary">
+          <p className="eyebrow education-section-label text-secondary">
             Google Cloud
           </p>
           <h2
@@ -96,7 +96,7 @@ function Certifications() {
 
       <section className="education-section" id="certs" aria-labelledby="certs-title">
         <motion.div {...revealMotion()} className="education-section-heading">
-          <p className="education-section-label text-secondary">
+          <p className="eyebrow education-section-label text-secondary">
             Focused learning
           </p>
           <h2 id="certs-title" className="certs-header text-primary">

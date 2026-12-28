@@ -45,6 +45,8 @@ const shared = {
   surfaceRadius: "12px",
   heroRadius: "16px",
   controlRadius: "8px",
+  touchTarget: "44px",
+  controlHeight: "48px",
   panelBorderWidth: "1px",
   panelBorderStyle: "solid",
   accentFontFamily: sansFont,

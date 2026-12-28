@@ -602,7 +602,7 @@
 .gh .gh-level-4 {
   background: var(--gh-level-4);
   fill: var(--gh-level-4);
-  color: #ffffff;
+  color: var(--accent-text);
 }
 .gh .gh-day[aria-pressed="true"] {
   outline: 2px solid var(--text);

@@ -14,7 +14,7 @@ export default function Greeting() {
     >
       <div className="hero-copy">
         <div className="hero-atmosphere" aria-hidden="true" />
-        <motion.p {...revealMotion(0, true)} className="hero-eyebrow text-secondary">
+        <motion.p {...revealMotion(0, true)} className="eyebrow hero-eyebrow text-secondary">
           {homePageData.hero.eyebrow}
         </motion.p>
         <h1

@@ -21,11 +21,6 @@
 .education-eyebrow,
 .education-section-label {
   margin: 0 0 1rem;
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-family: var(--mono-font-family);
 }
 
 .education-hero h1 {
@@ -102,7 +97,6 @@
 
 .education-projects-link {
   flex: 0 1 auto;
-  padding: 0.75rem 1.2rem;
   transition: transform 180ms ease;
 }
 

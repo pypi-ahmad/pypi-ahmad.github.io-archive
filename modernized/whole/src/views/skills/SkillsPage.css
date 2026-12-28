@@ -14,11 +14,6 @@
 
 .skills-eyebrow {
   margin: 0 0 1rem;
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-family: var(--mono-font-family);
 }
 
 .skills-hero h1 {
@@ -119,7 +114,7 @@
 .skills-cta p { max-width: 660px; margin: 0; line-height: 1.6; }
 .skills-cta > * { min-inline-size: 0; }
 .skills-cta-actions { display: flex; flex: 0 1 auto; flex-wrap: wrap; max-inline-size: 100%; gap: 0.75rem; }
-.skills-cta-actions a { padding: 0.8rem 1.15rem; border: 1px solid transparent; border-radius: var(--control-radius); font-weight: 700; text-decoration: none; }
+.skills-cta-actions a { border: 1px solid transparent; border-radius: var(--control-radius); }
 
 @media (max-width: 900px) {
   .skills-outcome-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

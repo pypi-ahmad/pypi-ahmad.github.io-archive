@@ -18,7 +18,7 @@ function Education() {
           className="education-hero panel panel--hero"
           aria-labelledby="education-title"
         >
-          <motion.p {...revealMotion(0, true)} className="education-eyebrow text-secondary">
+          <motion.p {...revealMotion(0, true)} className="eyebrow education-eyebrow text-secondary">
             Education & credentials
           </motion.p>
           <h1 id="education-title" className="text-primary">
@@ -39,7 +39,7 @@ function Education() {
           aria-labelledby="education-projects-title"
         >
           <div>
-            <p className="education-eyebrow text-secondary">
+            <p className="eyebrow education-eyebrow text-secondary">
               Learning put into practice
             </p>
             <h2 id="education-projects-title" className="text-primary">

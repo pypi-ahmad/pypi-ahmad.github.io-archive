@@ -49,9 +49,19 @@
 /* Shared base for link-buttons. Zero specificity, so each component's own padding, size and colour still win. */
 :where(.action) {
   display: inline-flex;
+  padding: 0.75rem 1.2rem;
   align-items: center;
   justify-content: center;
   min-height: var(--control-height);
   font-weight: 700;
   text-decoration: none;
+}
+
+/* Shared label style above headings and sections. Zero specificity; each use sets its own margin. */
+:where(.eyebrow) {
+  font-family: var(--mono-font-family);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }

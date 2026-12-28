@@ -14,7 +14,7 @@ function Educations() {
   return (
     <section className="education-section" id="educations" aria-labelledby="degrees-title">
       <motion.div {...revealMotion()} className="education-section-heading">
-        <p className="education-section-label text-secondary">
+        <p className="eyebrow education-section-label text-secondary">
           Academic foundation
         </p>
         <h2 id="degrees-title" className="educations-header text-primary">
