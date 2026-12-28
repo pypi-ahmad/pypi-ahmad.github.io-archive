@@ -1,0 +1,106 @@
+/**
+ * ContactLinksList.css — Structured contact link items with icons.
+ */
+.contact-links-list {
+  margin: 18px 0 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  /* Clamp the preferred card minimum to its container so narrow or enlarged-text layouts still fit. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--section-gap-tight);
+  text-align: start;
+}
+
+.contact-links-item {
+  min-inline-size: 0;
+  margin: 0;
+  height: 100%;
+}
+
+.contact-links-anchor {
+  text-decoration: none;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 15px;
+  height: 100%;
+  padding: var(--card-padding);
+  border: 1px solid var(--border);
+  border-radius: var(--surface-radius);
+  background: var(--surface-card);
+  transition: background-color var(--theme-transition-medium), border-color var(--theme-transition-fast), transform var(--theme-transition-fast);
+}
+
+.contact-links-anchor:hover,
+.contact-links-anchor:focus-visible {
+  background-color: var(--accent-hover);
+  border-color: var(--border);
+  transform: translateY(-1px);
+}
+
+.contact-links-icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.contact-links-icon svg {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  line-height: 1;
+}
+
+.contact-links-icon-img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: block;
+  border-radius: 4px;
+}
+
+.contact-links-icon-img--invert {
+  filter: invert(1);
+}
+
+.contact-links-label {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.contact-links-content {
+  /* A zero flex basis lets long descriptions share the row with the fixed-width icon. */
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  text-align: start;
+}
+
+.contact-links-desc {
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+  font-weight: 400;
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .contact-links-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-links-anchor {
+    flex-wrap: wrap;
+  }
+
+  .contact-links-desc {
+    font-size: 0.875rem;
+  }
+}

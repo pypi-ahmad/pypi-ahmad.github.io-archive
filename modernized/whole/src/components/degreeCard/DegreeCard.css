@@ -1,0 +1,99 @@
+.degree-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.5rem;
+  min-height: 100%;
+  padding: var(--card-padding);
+  transition: transform var(--theme-transition-fast), box-shadow var(--theme-transition-fast);
+}
+
+
+.degree-card__logo {
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--surface-radius);
+  background: var(--surface-card);
+}
+
+.degree-card__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.degree-card__content {
+  min-width: 0;
+}
+
+.degree-card__duration {
+  margin: 0 0 0.7rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-family: var(--mono-font-family);
+}
+
+.degree-card h3 {
+  margin: 0;
+  font-family: var(--heading-font-family);
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  line-height: 1.4;
+}
+
+.degree-card__institution {
+  margin: 0.55rem 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.degree-card__coursework {
+  margin: 1.25rem 0;
+  padding-inline-start: 1.2rem;
+  line-height: 1.65;
+}
+
+.degree-card__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.degree-card__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.degree-card__link:focus-visible {
+  outline: 2px solid var(--accent-solid);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .degree-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .degree-card__logo {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse), print {
+  .degree-card {
+    transition: none;
+  }
+
+  .degree-card:hover,
+  .degree-card:focus-within {
+    transform: none;
+  }
+}

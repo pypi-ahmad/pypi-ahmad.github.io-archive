@@ -1,0 +1,140 @@
+.projects-main {
+  width: 100%;
+}
+
+.projects-hero,
+.projects-section {
+  width: min(var(--container-max-width), calc(100% - (var(--page-gutter) * 2)));
+  margin-inline: auto;
+}
+
+.projects-hero {
+  margin-block-start: var(--page-entry-gap);
+  padding: var(--hero-padding);
+  text-align: start;
+}
+
+.projects-eyebrow {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: var(--mono-font-family);
+}
+
+.projects-hero h1 {
+  margin: 0;
+  font-size: var(--page-title-size);
+  line-height: var(--heading-leading);
+  letter-spacing: -0.025em;
+}
+
+.projects-intro {
+  max-width: 65ch;
+  margin: 1.5rem 0 0;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  line-height: 1.6;
+}
+
+.projects-github-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 2rem;
+  padding: 0.75rem 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.projects-github-link:hover {
+  color: var(--accent-text);
+  transform: translateY(-2px);
+}
+
+.projects-github-link:focus-visible {
+  outline: 2px solid var(--accent-solid);
+  outline-offset: 3px;
+}
+
+.projects-section {
+
+  padding-block-start: var(--section-spacing);
+}
+
+.projects-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.projects-section-heading h2,
+.projects-section-heading p {
+  margin: 0;
+}
+
+.projects-section-heading h2 {
+  font-size: var(--section-title-size);
+}
+
+.projects-section-heading p {
+  max-width: 460px;
+  line-height: 1.6;
+  text-align: end;
+}
+
+.repo-cards-div-main {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--section-gap-tight);
+}
+
+.repo-cards-div-main > .project-card-wrap {
+  grid-column: span 4;
+}
+
+.repo-cards-div-main > .project-card-wrap--priority {
+  grid-column: span 6;
+}
+
+@media (max-width: 1024px) {
+  .repo-cards-div-main > .project-card-wrap,
+  .repo-cards-div-main > .project-card-wrap--priority {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 768px) {
+  .projects-hero {
+    margin-block-start: var(--page-entry-gap);
+    padding: 1.5rem 1.1rem;
+  }
+
+  .projects-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .projects-section-heading p {
+    text-align: start;
+  }
+
+  .repo-cards-div-main > .project-card-wrap,
+  .repo-cards-div-main > .project-card-wrap--priority {
+    grid-column: 1 / -1;
+  }
+  .repo-cards-div-main {
+    /* Collapse tracks as well as spans; twelve tracks would retain eleven gaps on mobile. */
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .projects-github-link {
+    width: 100%;
+  }
+}

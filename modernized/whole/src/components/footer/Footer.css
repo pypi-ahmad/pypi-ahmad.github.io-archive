@@ -1,0 +1,17 @@
+/**
+ * Footer.css — Site-wide footer styles.
+ */
+.footer-text {
+  text-align: center;
+  font-weight: 400;
+  font-family: var(--body-font-family);
+  margin: 0;
+  padding: 1.5rem 1rem;
+  transition: color var(--theme-transition-fast);
+}
+
+.footer-div {
+  margin-block-start: var(--section-spacing);
+  border-radius: var(--hero-radius) var(--hero-radius) 0 0;
+  transition: background-color var(--theme-transition-medium), border-color var(--theme-transition-fast), box-shadow var(--theme-transition-slow);
+}
