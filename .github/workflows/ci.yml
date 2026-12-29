@@ -10,6 +10,10 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+defaults:
+  run:
+    working-directory: modernized/whole
+
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
@@ -22,6 +26,7 @@ jobs:
         with:
           node-version: '24.21.0'
           cache: npm
+          cache-dependency-path: modernized/whole/package-lock.json
 
       - name: Setup npm
         run: npm install --global npm@12.0.2
@@ -45,9 +50,9 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Browser checks
-        # Check emitted assets as served by preview, not Vite's development transforms.
+        # Check emitted assets as served by preview, not the development server.
         run: |
-          npm run preview -- --host 127.0.0.1 --strictPort > /tmp/vite-preview.log 2>&1 &
+          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/astro-preview.log 2>&1 &
           preview_pid=$!
           trap 'kill $preview_pid' EXIT
           for attempt in {1..30}; do
@@ -57,3 +62,4 @@ jobs:
           curl --fail --silent http://127.0.0.1:4173/ > /dev/null
           node scripts/check-frontend.mjs
           node scripts/check-github.mjs
+          node scripts/check-navigation.mjs

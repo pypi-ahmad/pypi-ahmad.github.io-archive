@@ -1,0 +1,132 @@
+.greet-main {
+  width: min(var(--container-max-width), calc(100% - (var(--page-gutter) * 2)));
+  margin: var(--page-entry-gap) auto 0;
+  /* The home hero is the page peak: more air than the shared --hero-padding the inner pages use. */
+  padding: clamp(2rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4.5rem);
+}
+
+.hero-copy {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero-atmosphere { display: none; }
+
+.greet-main .greeting-text {
+  max-width: 22ch;
+  text-wrap: balance;
+}
+
+.greet-main .greeting-text-p {
+  max-width: 65ch;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.hero-eyebrow {
+  margin: 0 0 1.5rem;
+  text-wrap: balance;
+}
+
+.greeting-text {
+  max-width: 820px;
+  margin: 0;
+  font-size: clamp(2.25rem, 6.2vw, 4.75rem);
+  line-height: 1.08;
+}
+
+.greeting-text-p {
+  max-width: 65ch;
+  margin: 2rem 0 0;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
+.button {
+  border: 1px solid;
+  font-size: 0.95rem;
+}
+
+.button-secondary {
+  background: transparent;
+}
+
+/* One decisive action: the contact CTA is the page goal, so it leads the row. */
+.hero-actions .button.fill-accent {
+  min-height: 3.5rem;
+  padding: 0.9rem 1.75rem;
+  font-size: 1.05rem;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--accent-solid);
+  outline-offset: 3px;
+}
+
+/* The one authored moment: the headline comes into focus as the copy beneath it arrives.
+   Opacity stays at 1, so the name is readable and paints at once even if the animation never runs. */
+@media (prefers-reduced-motion: no-preference) {
+  .greet-main .greeting-text {
+    animation: hero-focus 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes hero-focus {
+    from {
+      filter: blur(8px);
+      transform: translateY(0.4em);
+    }
+    to {
+      filter: blur(0);
+      transform: none;
+    }
+  }
+}
+
+/* Wide screens: the hero is a narrower card than the full container, so the space beside it reads as margin. */
+@media (min-width: 70rem) {
+  .greet-main {
+    width: min(64rem, calc(100% - (var(--page-gutter) * 2)));
+    margin-inline: max(var(--page-gutter), calc((100% - var(--container-max-width)) / 2)) auto;
+  }
+}
+@media (max-width: 768px) {
+  .hero-atmosphere::before,
+  .hero-atmosphere::after {
+    animation: none;
+  }
+
+  .greet-main {
+    margin-block-start: var(--page-entry-gap);
+    padding: 2rem 1.1rem;
+  }
+
+  .hero-actions .button.fill-accent {
+    width: 100%;
+  }
+  /* The two secondary actions share a row beneath the primary one instead of stacking three bars. */
+  .hero-actions .button-secondary {
+    flex: 1 1 calc(50% - 0.375rem);
+    padding-inline: 0.75rem;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .hero-atmosphere::before,
+  .hero-atmosphere::after {
+    animation: none;
+  }
+}

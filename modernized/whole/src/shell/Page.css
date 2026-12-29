@@ -1,0 +1,68 @@
+/*
+ * Theme token classes. Each reads a CSS variable that global.js derives from the active theme,
+ * so modules style themselves without receiving the theme object.
+ *
+ * !important reproduces the precedence these values had as inline styles: they win over a
+ * module's own rules (including :hover) just as the inline declarations did.
+ */
+.text-primary { color: var(--text) !important; }
+.text-secondary { color: var(--text-secondary) !important; }
+.text-accent { color: var(--accent-solid) !important; }
+.text-on-accent { color: var(--accent-text) !important; }
+.text-evidence { color: var(--text-evidence) !important; }
+
+.fill-accent { background: var(--accent) !important; }
+.fill-accent-soft { background: var(--accent-hover) !important; }
+.fill-card { background: var(--surface-card) !important; }
+.fill-alt { background: var(--surface-alt) !important; }
+.fill-feature { background: var(--surface-feature) !important; }
+.fill-evidence { background: var(--surface-evidence) !important; }
+
+.border-soft { border-color: var(--border) !important; }
+.border-evidence { border-color: var(--border-evidence) !important; }
+
+.radius-surface { border-radius: var(--surface-radius) !important; }
+.radius-hero { border-radius: var(--hero-radius) !important; }
+.radius-control { border-radius: var(--control-radius) !important; }
+
+/* Hairline border alone, for surfaces that carry no shadow. */
+.panel-border { border: 1px solid var(--border) !important; }
+/* A raised panel: hairline border and soft shadow. Pair with a .fill-* and a .radius-*. */
+.panel {
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 2px 8px var(--shadow-color) !important;
+}
+/* The page-opening panel: feature surface and the larger radius. */
+.panel--hero {
+  background: var(--surface-feature) !important;
+  border-radius: var(--hero-radius) !important;
+}
+.panel--evidence { border-color: var(--border-evidence) !important; }
+
+/* Theme-switch transitions (the same values themeMotion.js used to apply inline). */
+.transition-text { transition: color var(--theme-transition-colors), fill var(--theme-transition-colors), stroke var(--theme-transition-colors) !important; }
+.transition-surface { transition: background-color var(--theme-transition-colors), color var(--theme-transition-colors), border-color var(--theme-transition-colors), box-shadow var(--theme-transition-medium), transform var(--theme-transition-fast), filter var(--theme-transition-fast) !important; }
+.transition-elevated { transition: background-color var(--theme-transition-colors), color var(--theme-transition-colors), border-color var(--theme-transition-colors), box-shadow var(--theme-transition-slow), transform var(--theme-transition-fast), filter var(--theme-transition-fast) !important; }
+
+.font-heading { font-family: var(--heading-font-family) !important; letter-spacing: var(--heading-letter-spacing) !important; }
+
+/* Shared base for link-buttons. Zero specificity, so each component's own padding, size and colour still win. */
+:where(.action) {
+  display: inline-flex;
+  padding: 0.75rem 1.2rem;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height);
+  border-radius: var(--control-radius);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Shared label style above headings and sections. Zero specificity; each use sets its own margin. */
+:where(.eyebrow) {
+  font-family: var(--mono-font-family);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

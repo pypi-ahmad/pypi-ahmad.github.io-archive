@@ -1,0 +1,55 @@
+/**
+ * Footer.css — warm-dark closing band (DESIGN.md surface-dark), the same in both themes.
+ */
+.footer-div {
+  margin-block-start: var(--section-spacing);
+  padding: 2.5rem var(--page-gutter);
+  background: var(--footer-surface);
+  color: var(--footer-text);
+  border-radius: var(--hero-radius) var(--hero-radius) 0 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 2rem;
+  width: min(var(--container-max-width), 100%);
+  margin: 0 auto;
+}
+
+.footer-identity p {
+  margin: 0;
+}
+
+.footer-name {
+  color: var(--footer-text);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.footer-role {
+  margin-block-start: 0.25rem;
+  color: var(--footer-muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--footer-accent);
+  font-weight: 500;
+  text-underline-offset: 0.2em;
+}
+
+.footer-links a:focus-visible {
+  outline: 2px solid var(--footer-accent);
+  outline-offset: 3px;
+}

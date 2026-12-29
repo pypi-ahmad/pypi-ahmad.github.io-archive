@@ -1,0 +1,53 @@
+/**
+ * Splash.css — Loading mark; the shared motion-fade supplies its entrance.
+ */
+.logo_wrapper {
+  height: 50vh;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  margin-top: 20%;
+}
+
+.loading {
+  margin: 0;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+}
+
+.ball {
+  width: 90px;
+  height: 10px;
+  margin: 7px auto;
+  border-radius: 50px;
+}
+.ball:nth-child(1) {
+  background: color-mix(in srgb, var(--accent-solid) 100%, var(--surface-background));
+}
+
+.ball:nth-child(2) {
+  background: color-mix(in srgb, var(--accent-solid) 86%, var(--surface-background));
+}
+
+.ball:nth-child(3) {
+  background: color-mix(in srgb, var(--accent-solid) 72%, var(--surface-background));
+}
+
+.ball:nth-child(4) {
+  background: color-mix(in srgb, var(--accent-solid) 58%, var(--surface-background));
+}
+
+.ball:nth-child(5) {
+  background: color-mix(in srgb, var(--accent-solid) 44%, var(--surface-background));
+}
+
+.ball:nth-child(6) {
+  background: color-mix(in srgb, var(--accent-solid) 30%, var(--surface-background));
+}
+
+.ball:nth-child(7) {
+  background: color-mix(in srgb, var(--accent-solid) 16%, var(--surface-background));
+}

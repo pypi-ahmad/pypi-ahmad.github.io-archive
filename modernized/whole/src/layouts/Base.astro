@@ -1,0 +1,75 @@
+---
+/**
+ * Base document for every route. Owns the whole <head>: title, description,
+ * canonical, robots, Open Graph, Twitter, icons, font preloads and JSON-LD.
+ * These are written into each page's static HTML, so crawlers and link previews
+ * see per-route metadata without running JavaScript.
+ */
+import "../index.css";
+import monaSans from "../assests/fonts/MonaSans-Variable.woff2?url";
+import monaSansMono from "../assests/fonts/MonaSansMono-Variable.woff2?url";
+import PageShell from "../shell/PageShell.jsx";
+import { SITE_URL } from "../routes.js";
+import { profilePageJsonLd } from "../seo.js";
+
+const { page, title, description, path, noindex = false } = Astro.props;
+const canonical = path === undefined ? undefined : `${SITE_URL}${path}`;
+const image = `${SITE_URL}/logo512.png`;
+---
+
+<!doctype html>
+<html lang="en" data-page={page}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#FAF9F5" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="text-scale" content="scale" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+
+    <!-- Body/heading font is needed for first paint; the mono face only for labels, so it loads at low priority. -->
+    <link rel="preload" href={monaSans} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={monaSansMono} as="font" type="font/woff2" fetchpriority="low" crossorigin />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(profilePageJsonLd)} />
+  </head>
+  <body>
+    <noscript>Enable JavaScript to view this portfolio.</noscript>
+    <div id="root">
+      <PageShell client:only="react" page={page}>
+        <main
+          slot="fallback"
+          aria-label="Loading page"
+          aria-busy="true"
+          style="min-height:100vh;display:grid;place-items:center;padding:2rem 1.5rem"
+        >
+          Loading page…
+        </main>
+      </PageShell>
+    </div>
+    <script>
+      // Start the page chunk now instead of after the shell and its libraries finish loading.
+      import { loaders } from "../shell/loaders.js";
+      loaders[document.documentElement.dataset.page]?.();
+    </script>
+  </body>
+</html>

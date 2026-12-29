@@ -1,0 +1,11 @@
+---
+// One template renders every route in src/routes.js: /, /home, /fde, /github, ...
+import Base from "../layouts/Base.astro";
+import { routes } from "../routes.js";
+
+export function getStaticPaths() {
+  return routes.map((route) => ({ params: { route: route.slug }, props: route }));
+}
+---
+
+<Base {...Astro.props} />

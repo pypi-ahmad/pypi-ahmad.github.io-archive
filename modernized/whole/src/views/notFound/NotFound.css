@@ -1,0 +1,61 @@
+.not-found-main {
+  width: 100%;
+}
+
+.basic-not-found {
+  width: min(var(--container-max-width), calc(100% - (var(--page-gutter) * 2)));
+  margin: 0 auto var(--section-spacing);
+}
+
+.not-found-card {
+  text-align: center;
+  padding: clamp(2rem, 6vw, 4rem);
+  border-radius: var(--hero-radius);
+}
+
+.not-found-code {
+  margin: 0;
+  font-size: var(--page-title-size);
+  line-height: 1;
+}
+
+.not-found-title {
+  margin: 0.75rem 0 0;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.not-found-description {
+  margin: 1rem auto 0;
+  max-width: 36rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.not-found-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.not-found-link {
+  border-radius: var(--control-radius);
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.not-found-shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.not-found-shortcuts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  font-weight: 700;
+}
