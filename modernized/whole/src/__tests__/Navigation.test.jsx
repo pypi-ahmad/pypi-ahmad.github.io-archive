@@ -9,7 +9,7 @@
  * Source: src/routes.js, src/shell/PageShell.jsx, src/components/header/Header.jsx
  */
 import React from "react";
-import { screen, render } from "@testing-library/react";
+import { screen, render, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect } from "vitest";
 import PageShell from "../shell/PageShell";
@@ -82,7 +82,7 @@ describe("Navigation — header links", () => {
     ["Skills", "/skills"],
   ])("'%s' links to %s", async (name, href) => {
     await openMenu("/home");
-    expect(screen.getByRole("link", { name })).toHaveAttribute("href", href);
+    expect(within(screen.getByRole("banner")).getByRole("link", { name })).toHaveAttribute("href", href);
   });
   it("the logo links to /home", async () => {
     await openMenu("/experience");
@@ -90,7 +90,8 @@ describe("Navigation — header links", () => {
   });
   it("marks only the current page's link", async () => {
     await openMenu("/experience/");
-    expect(screen.getByRole("link", { name: "Experience" })).toHaveAttribute("aria-current", "page");
-    expect(screen.getByRole("link", { name: "Contact" })).not.toHaveAttribute("aria-current");
+    const header = within(document.querySelector("header.header"));
+    expect(header.getByRole("link", { name: "Experience" })).toHaveAttribute("aria-current", "page");
+    expect(header.getByRole("link", { name: "Contact" })).not.toHaveAttribute("aria-current");
   });
 });

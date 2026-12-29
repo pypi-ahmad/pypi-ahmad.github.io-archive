@@ -215,7 +215,7 @@ async function inspectInteractions() {
   assert.deepEqual(await page.evaluate(() => [localStorage.getItem("theme"), localStorage.getItem("accent")]), ["light", null], "theme choice persists without a legacy accent");
   await page.emulateMedia({ reducedMotion: "no-preference" });
   if (await page.getByRole("button", { name: "Toggle navigation menu" }).isVisible()) await page.getByRole("button", { name: "Toggle navigation menu" }).click();
-  await page.getByRole("link", { name: "Contact", exact: true }).click();
+  await page.locator("header.header").getByRole("link", { name: "Contact", exact: true }).click();
   await page.waitForURL("**/contact");
   const contact = page.locator(".contact-links-anchor").first();
   await contact.hover();

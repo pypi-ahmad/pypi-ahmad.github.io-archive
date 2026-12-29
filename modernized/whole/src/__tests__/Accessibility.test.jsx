@@ -47,10 +47,10 @@ describe("Accessibility — Semantic HTML & ARIA", () => {
     expect(links.length).toBeGreaterThanOrEqual(7);
   });
 
-  it("Footer heart emoji has role='img' and aria-label='love'", () => {
+  it("Footer is a contentinfo landmark with no emoji standing in for text", () => {
     renderWithProviders(<Footer />);
-    const heart = screen.getByRole("img", { name: "love" });
-    expect(heart).toBeInTheDocument();
+    expect(screen.getByRole("contentinfo")).toBeInTheDocument();
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
   });
 
   it("Home hero has one descriptive h1", () => {

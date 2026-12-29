@@ -2,7 +2,7 @@
  * Home Page
  *
  * Composes the landing page from container sections:
- * evidence-led hero, selected projects, and work details. PageChrome supplies the
+ * evidence-led hero, results strip, professional work, selected projects, and work details. PageChrome supplies the
  * header, main landmark and footer.
  */
 import Greeting from "../../containers/greeting/Greeting";
@@ -14,9 +14,9 @@ function Home() {
   return (
     <>
       <Greeting />
-      <FeaturedProjects />
-      <ProfessionalWork />
       <MetricsStrip />
+      <ProfessionalWork />
+      <FeaturedProjects />
       <HomeDetails />
     </>
   );

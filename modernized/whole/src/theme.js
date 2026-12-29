@@ -56,6 +56,11 @@ const shared = {
   heroPattern: "none",
   surfacePattern: "none",
   panelGlow: "none",
+  // The footer is a warm-dark band in both themes (DESIGN.md surface-dark).
+  footerSurface: palette.dark,
+  footerText: palette.canvas,
+  footerMuted: palette.onDarkSoft,
+  footerAccent: palette.coralBright,
 };
 
 export const lightTheme = {

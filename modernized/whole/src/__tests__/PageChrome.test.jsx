@@ -9,7 +9,7 @@ describe("PageChrome", () => {
   it.each(Object.keys(chrome))("frames %s with one banner, one main landmark and one footer", page => {
     renderWithProviders(<PageChrome page={page}><p>body</p></PageChrome>);
     expect(screen.getAllByRole("banner")).toHaveLength(1);
-    expect(screen.getByText(/Made with/)).toBeInTheDocument();
+    expect(screen.getAllByRole("contentinfo")).toHaveLength(1);
     const main = screen.getByRole("main");
     expect(main).toHaveAttribute("id", "main-content");
     expect(within(main).getByText("body")).toBeInTheDocument();

@@ -7,7 +7,7 @@ import { revealMotion } from "../../themeMotion";
 const Container = styled.section`
   width: min(var(--container-max-width), calc(100% - (var(--page-gutter) * 2)));
   margin: 0 auto;
-  /* A new topic after the evidence block: more air than the 1x section gap. */
+  /* A new topic after the evidence and project blocks: more air than the 1x section gap. */
   padding-block-start: calc(var(--section-spacing) * 1.5);
 `;
 

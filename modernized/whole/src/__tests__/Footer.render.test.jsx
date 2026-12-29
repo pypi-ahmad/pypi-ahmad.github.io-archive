@@ -1,33 +1,40 @@
 /**
  * Footer — UI Rendering Tests
  *
- * Verifies the Footer component renders attribution text and emoji.
+ * Verifies the footer names the site owner and offers real exits.
  *
  * Source: src/components/footer/Footer.jsx
  */
 import React from "react";
-import { screen } from "@testing-library/react";
-import { describe, it, expect } from "vitest";
+import { screen, within } from "@testing-library/react";
+import { afterEach, describe, it, expect } from "vitest";
 import Footer from "../components/footer/Footer";
 import { renderWithProviders } from "../test/testUtils";
+import { socialMediaLinks } from "../portfolio";
+
+const original = { ...socialMediaLinks };
+afterEach(() => Object.assign(socialMediaLinks, original));
 
 describe("Footer — UI Rendering", () => {
-  it("renders 'Made with ❤️ by Ahmad' text", () => {
+  it("is the page's contentinfo landmark and names the owner and role", () => {
     renderWithProviders(<Footer />);
-    const footer = screen.getByText(/Made with/);
-    expect(footer).toBeInTheDocument();
-    expect(screen.getByText(/Ahmad/)).toBeInTheDocument();
+    const footer = screen.getByRole("contentinfo");
+    expect(within(footer).getByText("Ahmad Mujtaba")).toBeInTheDocument();
+    expect(within(footer).getByText("Production AI Engineer")).toBeInTheDocument();
   });
 
-  it("renders the heart emoji with proper aria-label", () => {
+  it("links to Contact, GitHub and LinkedIn", () => {
     renderWithProviders(<Footer />);
-    const heartEmoji = screen.getByRole("img", { name: "love" });
-    expect(heartEmoji).toBeInTheDocument();
-    expect(heartEmoji.textContent).toBe("❤️");
+    const nav = screen.getByRole("navigation", { name: "Footer" });
+    expect(within(nav).getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/contact");
+    expect(within(nav).getByRole("link", { name: "GitHub" })).toHaveAttribute("href", socialMediaLinks.github);
+    expect(within(nav).getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", socialMediaLinks.linkedin);
   });
 
-  it("takes its text color from the secondary-text token class", () => {
+  it("hides an external link whose address is blank", () => {
+    socialMediaLinks.linkedin = " ";
     renderWithProviders(<Footer />);
-    expect(screen.getByText(/Made with/)).toHaveClass("text-secondary");
+    expect(screen.queryByRole("link", { name: "LinkedIn" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "GitHub" })).toBeInTheDocument();
   });
 });

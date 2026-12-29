@@ -133,7 +133,7 @@ describe("Page Rendering Smoke Tests", () => {
   it("Every page renders the Footer with attribution", () => {
     // Test with Home page — Footer is a child component
     renderWithProviders(<PageChrome page="home"><Home /></PageChrome>);
-    expect(screen.getByText(/Made with/)).toBeInTheDocument();
+    expect(screen.getByRole("contentinfo")).toBeInTheDocument();
   });
 
   it("Every page renders the Header with logo", () => {

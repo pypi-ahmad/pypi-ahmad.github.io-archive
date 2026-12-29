@@ -236,7 +236,7 @@ try {
   const trigger = page.getByRole("button", { name: "Toggle navigation menu" });
   // Click as soon as mounted: the header must not sit behind the hero entrance.
   await trigger.click();
-  const contact = page.getByRole("link", { name: "Contact", exact: true });
+  const contact = page.locator("header.header").getByRole("link", { name: "Contact", exact: true });
   await contact.click();
   for (const dir of ["ltr", "rtl"]) {
     await page.evaluate(dir => { document.documentElement.dir = dir; document.documentElement.style.fontSize = "200%"; }, dir);

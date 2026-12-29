@@ -121,7 +121,7 @@ try {
     await page.locator(".fde-grid").waitFor();
     await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
     await page.getByRole("button", { name: "Toggle navigation menu" }).click();
-    await page.getByRole("link", { name: "Contact", exact: true }).scrollIntoViewIfNeeded();
+    await page.locator("header.header").getByRole("link", { name: "Contact", exact: true }).scrollIntoViewIfNeeded();
     const menu = await page.locator(".menu").boundingBox();
     assert.ok(menu.y + menu.height <= 568, "Expanded-text menu fits short viewport");
     await page.keyboard.press("Escape");

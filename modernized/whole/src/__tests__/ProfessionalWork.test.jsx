@@ -31,11 +31,11 @@ describe("Home professional evidence", () => {
     expect(screen.getByRole("link", { name: "View all professional work" })).toHaveAttribute("href", "/experience");
   });
 
-  it("places four selected projects before professional evidence", () => {
+  it("leads with the results strip and professional evidence before the selected projects", () => {
     const { container } = renderWithProviders(<PageChrome page="home"><Home /></PageChrome>);
     const main = container.querySelector("main");
     expect(Array.from(main.children).slice(0, 4).map(node => node.id || node.className)).toEqual([
-      "greeting", "selected-work", "professional-work", "metrics-section text-secondary",
+      "greeting", "metrics-section text-secondary", "professional-work", "selected-work",
     ]);
     expect(container.querySelectorAll("#greeting .outcome-card")).toHaveLength(0);
     expect(container.querySelectorAll("#selected-work .project-card")).toHaveLength(4);
