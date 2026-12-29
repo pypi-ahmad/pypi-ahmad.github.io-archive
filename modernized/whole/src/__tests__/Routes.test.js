@@ -46,15 +46,14 @@ describe("route table", () => {
 
   it("builds the header menu from the table, in order", () => {
     expect(navItems).toEqual([
+      ["/contact", "Contact"],
       ["/home", "Home"],
       ["/experience", "Experience"],
       ["/projects", "Projects"],
       ["/skills", "Skills"],
       ["/fde", "Forward-deployed AI"],
       ["/education", "Education"],
-      ["/study-resources", "Exam prep"],
       ["/github", "GitHub"],
-      ["/contact", "Contact"],
     ]);
   });
 

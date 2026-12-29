@@ -106,7 +106,13 @@ async function inspectContentLayout() {
         }, { direction, size });
         await openNavigation(page);
         await assertMenuBounds(page, direction, `Expanded navigation ${width}/${direction}/${size}`);
-        for (const control of await page.locator(".menu a").all()) {
+        const more = page.getByRole("button", { name: "More", exact: true });
+                for (const control of await page.locator(".menu a").all()) {
+          // The More popover overlays later rows by design: keep it open only while testing its own links.
+          if (await more.isVisible()) {
+            const inMore = await control.evaluate(node => Boolean(node.closest(".menu-more-list")));
+            if (inMore !== (await more.getAttribute("aria-expanded") === "true")) await more.click();
+          }
           await control.scrollIntoViewIfNeeded();
           await control.focus();
           assert.ok(await control.evaluate(node => {
@@ -167,7 +173,13 @@ async function inspectMenuLayout() {
         await openNavigation(page);
         const label = `${base.origin}, ${width}px, ${direction}, ${textSize} text`;
         await assertMenuBounds(page, direction, label);
-        for (const control of await page.locator(".menu a").all()) {
+        const more = page.getByRole("button", { name: "More", exact: true });
+                for (const control of await page.locator(".menu a").all()) {
+          // The More popover overlays later rows by design: keep it open only while testing its own links.
+          if (await more.isVisible()) {
+            const inMore = await control.evaluate(node => Boolean(node.closest(".menu-more-list")));
+            if (inMore !== (await more.getAttribute("aria-expanded") === "true")) await more.click();
+          }
           await control.scrollIntoViewIfNeeded();
           await control.focus();
           assert.ok(await control.evaluate(node => {

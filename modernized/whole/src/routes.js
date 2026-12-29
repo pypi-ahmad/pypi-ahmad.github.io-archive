@@ -16,7 +16,11 @@ import {
 
 export const SITE_URL = "https://pypi-ahmad.github.io";
 
-/** Records with a `nav` label appear in the header menu, in this order. */
+/**
+ * Records with a `nav` label appear in the header menu. `navGroup` places them: "main" (default) sits in
+ * the bar, "more" in the overflow menu, "action" is the filled Contact button, and "mobile" appears only
+ * in the small-screen panel. Exam prep has no `nav`; the footer links to it.
+ */
 export const routes = [
   {
     slug: undefined,
@@ -30,6 +34,7 @@ export const routes = [
     slug: "home",
     page: "home",
     nav: "Home",
+    navGroup: "mobile",
     path: "/",
     title: "Ahmad Mujtaba | Production AI Engineer",
     description: greeting.subTitle,
@@ -62,6 +67,7 @@ export const routes = [
     slug: "fde",
     page: "fde",
     nav: "Forward-deployed AI",
+    navGroup: "more",
     path: "/fde",
     title: "FDE learning journey | Ahmad Mujtaba",
     description: fdePageData.description,
@@ -70,6 +76,7 @@ export const routes = [
     slug: "education",
     page: "education",
     nav: "Education",
+    navGroup: "more",
     path: "/education",
     title: "Education & certifications | Ahmad Mujtaba",
     description:
@@ -78,7 +85,6 @@ export const routes = [
   {
     slug: "study-resources",
     page: "studyResources",
-    nav: "Exam prep",
     path: "/study-resources",
     title: "Claude certification exam prep | Ahmad Mujtaba",
     description: studyResourcesPageData.description,
@@ -87,6 +93,7 @@ export const routes = [
     slug: "github",
     page: "github",
     nav: "GitHub",
+    navGroup: "more",
     path: "/github",
     title: "GitHub statistics & contribution arcade | Ahmad Mujtaba",
     description:
@@ -96,6 +103,7 @@ export const routes = [
     slug: "contact",
     page: "contact",
     nav: "Contact",
+    navGroup: "action",
     path: "/contact",
     title: "Contact | Ahmad Mujtaba",
     description: contactPageData.contactSection.description,
@@ -111,8 +119,12 @@ export const routes = [
 ];
 
 
-/** Header menu entries: [href, label]. /home is the menu's home link; / is the same document. */
-export const navItems = routes.filter((route) => route.nav).map((route) => [`/${route.slug}`, route.nav]);
+/** Header menu entries by group: [href, label]. /home is the menu's home link; / is the same document. */
+const navGroup = (group) =>
+  routes.filter((route) => route.nav && (route.navGroup ?? "main") === group).map((route) => [`/${route.slug}`, route.nav]);
+export const navGroups = { main: navGroup("main"), more: navGroup("more"), action: navGroup("action"), mobile: navGroup("mobile") };
+/** The small-screen panel lists everything flat, with the action first. */
+export const navItems = [...navGroups.action, ...navGroups.mobile, ...navGroups.main, ...navGroups.more];
 
 /** The route that serves a URL path, tolerating a trailing slash. */
 export const routeFor = (pathname) =>

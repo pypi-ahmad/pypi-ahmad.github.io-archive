@@ -18,6 +18,15 @@ page.on("requestfailed", (request) => request.failure()?.errorText !== "net::ERR
 const path = () => new URL(page.url()).pathname.replace(/\/$/, "") || "/";
 const h1 = () => page.getByRole("heading", { level: 1 }).first();
 
+async function revealNav(page, link) {
+  if (await link.isVisible()) return;
+  for (const name of ["Toggle navigation menu", "More"]) {
+    const control = page.getByRole("button", { name, exact: true });
+    if (await control.isVisible()) await control.click();
+    if (await link.isVisible()) return;
+  }
+}
+
 try {
   // 1. Every header link is a real navigation to its own document.
   await page.goto(`${base}/home`);
@@ -25,11 +34,13 @@ try {
   const links = await page.locator("nav a, header a").evaluateAll((nodes) =>
     [...new Set(nodes.map((node) => node.getAttribute("href")).filter((href) => href?.startsWith("/")))],
   );
-  assert.ok(links.length >= 9, `header exposes the nine route links, found ${links.join(", ")}`);
+  assert.ok(links.length >= 8, `header exposes the eight route links, found ${links.join(", ")}`);
   for (const href of links) {
     await page.goto(`${base}/home`);
     await h1().waitFor();
-    await page.locator(`header a[href="${href}"], nav a[href="${href}"]`).first().click();
+    const target = page.locator(`header a[href="${href}"], nav a[href="${href}"]`).first();
+    await revealNav(page, target);
+    await target.click();
     await page.waitForURL((url) => url.pathname.replace(/\/$/, "") === href);
     await page.locator("main h1, main h2").first().waitFor();
     assert.equal(await page.title().then((title) => title.length > 0), true, `${href} has a title`);

@@ -21,6 +21,7 @@ export default function Footer() {
         </div>
         <nav className="footer-links" aria-label="Footer">
           <Link to="/contact">Contact</Link>
+          <Link to="/study-resources">Exam prep</Link>
           {external.map(([label, href]) => (
             <a key={label} href={href.trim()}>
               {label}

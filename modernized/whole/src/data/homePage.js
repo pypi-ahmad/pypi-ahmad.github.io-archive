@@ -70,7 +70,7 @@ export const homePageData = {
   closing: {
     title: "Discuss a production AI role or project.",
     description:
-      "I’m selective about new roles and prefer remote-first production AI engineering work. I’m also open to focused consulting projects.",
+      "I’m open to remote-first production AI engineering roles and to focused consulting projects.",
   },
 };
 

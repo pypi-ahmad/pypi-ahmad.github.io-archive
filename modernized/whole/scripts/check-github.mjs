@@ -39,7 +39,12 @@ try {
     ),
     "Homepage does not download games",
   );
-  await page.locator("header.header").getByRole("link", { name: "GitHub", exact: true }).click();
+  const githubLink = page.locator("header.header").getByRole("link", { name: "GitHub", exact: true });
+  for (const name of ["Toggle navigation menu", "More"]) {
+    const control = page.getByRole("button", { name, exact: true });
+    if (!(await githubLink.isVisible()) && (await control.isVisible())) await control.click();
+  }
+  await githubLink.click();
   await page
     .getByRole("heading", { name: "At a glance", exact: true })
     .waitFor();

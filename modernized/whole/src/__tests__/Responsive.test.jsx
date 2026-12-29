@@ -63,13 +63,13 @@ describe("Responsiveness — Hamburger Menu Structure", () => {
     expect(menu).not.toHaveAttribute("hidden");
   });
 
-  it("keeps nine page links in one navigation list", async () => {
+  it("keeps eight page links in one navigation list", async () => {
     renderWithProviders(<Header />);
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", { name: "Toggle navigation menu" }));
     const menu = document.querySelector("ul.menu");
     const links = menu.querySelectorAll("a");
-    expect(links.length).toBe(9);
+    expect(links.length).toBe(8);
     expect(menu.contains(screen.getByText("ahmad.m()"))).toBe(false);
   });
 
@@ -90,7 +90,7 @@ describe("Responsiveness — Hamburger Menu Structure", () => {
     expect(screen.queryByRole("group", { name: "Accent color" })).not.toBeInTheDocument();
   });
 
-  it("keeps Contact last in page navigation", async () => {
+  it("puts Contact first in the page navigation panel", async () => {
     renderWithProviders(<Header />);
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", { name: "Toggle navigation menu" }));
@@ -107,7 +107,7 @@ describe("Responsiveness — Hamburger Menu Structure", () => {
       return item.textContent.trim();
     });
 
-    expect(menuItems.at(-1)).toBe("contact");
+    expect(menuItems[0]).toBe("contact");
   });
 
   it("keeps desktop navigation accessible and moves focus when resizing", () => {

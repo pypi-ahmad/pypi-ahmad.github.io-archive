@@ -78,11 +78,10 @@ describe("Study resources page", () => {
     expect(readFileSync("public/sitemap.xml", "utf8")).toContain("<loc>https://pypi-ahmad.github.io/study-resources</loc>");
   });
 
-  it("resolves /study-resources with its navigation item", async () => {
+  it("resolves /study-resources and is reachable from the footer", async () => {
     window.history.replaceState({}, "", "/study-resources");
     render(<PageShell page="studyResources" />);
     expect(await screen.findByRole("heading", { level: 1, name: studyResourcesPageData.title }, { timeout: 10000 })).toBeInTheDocument();
-    await userEvent.setup().click(screen.getByRole("button", { name: "Toggle navigation menu" }));
-    expect(screen.getByRole("link", { name: "Exam prep", exact: true })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "Exam prep", exact: true })).toHaveAttribute("href", "/study-resources");
   });
 });

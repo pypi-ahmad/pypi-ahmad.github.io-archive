@@ -23,10 +23,10 @@ try {
     assert.equal(await page.title(), "FDE learning journey | Ahmad Mujtaba");
     assert.equal(await page.locator("link[rel='canonical']").getAttribute("href"), "https://pypi-ahmad.github.io/fde");
     assert.equal(await page.locator(".fde-card").count(), 9);
-    assert.equal(await page.locator(".fde-learning-list li").count(), 6);
-    assert.equal(await page.getByRole("link", { name: "Forward-deployed AI", exact: true }).getAttribute("aria-current"), "page");
+    assert.equal(await page.locator(".fde-learning-list li").count(), 7);
+    assert.equal(await page.locator(".menu a[href='/fde']").getAttribute("aria-current"), "page");
     const labels = await page.locator(".menu a").allTextContents();
-    assert.deepEqual(labels, ["Home", "Experience", "Projects", "Skills", "Forward-deployed AI", "Education", "GitHub", "Contact"]);
+    assert.deepEqual(labels.filter(label => label !== "Home").sort(), ["Contact", "Education", "Experience", "Forward-deployed AI", "GitHub", "Projects", "Skills"]);
     await page.evaluate(() => document.fonts.ready);
     for (const width of [320, 375, 900, 1280, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 });
@@ -49,7 +49,7 @@ try {
     }
     await page.getByRole("link", { name: "Explore my skills and learning" }).click();
     await page.locator(".skills-learning-grid").waitFor();
-    assert.equal(await page.locator(".toolkit-group .skill-tags li").count(), 24);
+    assert.equal(await page.locator(".toolkit-group .skill-tags li").count(), 32);
     await page.goBack();
     await page.getByRole("link", { name: "Contact me", exact: true }).click();
     await page.waitForURL(`${base}/contact`);

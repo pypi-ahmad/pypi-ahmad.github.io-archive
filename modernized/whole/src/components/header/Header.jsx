@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from "../../lib/router";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { FiSun, FiMoon } from "react-icons/fi";
 import { greeting, settings } from "../../portfolio.js";
-import { navItems } from "../../routes";
+import { navGroups, navItems } from "../../routes";
 import { useThemeController } from "../../themeController";
 import "./Header.css";
 
@@ -13,14 +13,17 @@ export default function Header() {
     () => window.matchMedia(desktopQuery).matches,
   );
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isMoreOpen, setIsMoreOpen] = useState(false);
   const [instant, setInstant] = useState(true);
   const headerRef = useRef(null);
   const triggerRef = useRef(null);
   const brandRef = useRef(null);
   const menuRef = useRef(null);
+  const moreRef = useRef(null);
   const themeRef = useRef(null);
   const resizeFocus = useRef(null);
   const menuId = useId();
+  const moreId = useId();
   const { themeMode, toggleMode } = useThemeController();
   const location = useLocation();
   const visible = isDesktop || isMenuOpen;
@@ -51,6 +54,7 @@ export default function Header() {
         resizeFocus.current = "brand";
       setInstant(true);
       setIsMenuOpen(false);
+      setIsMoreOpen(false);
       setIsDesktop(event.matches);
     };
     media.addEventListener("change", change);
@@ -66,17 +70,37 @@ export default function Header() {
 
   useEffect(() => {
     setIsMenuOpen(false);
+    setIsMoreOpen(false);
   }, [location.pathname]);
 
   useEffect(() => {
-    if (!isMenuOpen) return;
+    if (!isMenuOpen && !isMoreOpen) return;
     const dismiss = (event) => {
-      if (!headerRef.current?.contains(event.target)) setIsMenuOpen(false);
+      if (headerRef.current?.contains(event.target)) return;
+      setIsMenuOpen(false);
+      setIsMoreOpen(false);
     };
     document.addEventListener("pointerdown", dismiss);
     return () => document.removeEventListener("pointerdown", dismiss);
-  }, [isMenuOpen]);
+  }, [isMenuOpen, isMoreOpen]);
 
+  const isCurrent = (to) => location.pathname === to || (to === "/home" && location.pathname === "/");
+  const renderLink = ([to, label], className) => (
+    <li key={to}>
+      <Link
+        to={to}
+        className={className}
+        aria-current={isCurrent(to) ? "page" : undefined}
+        tabIndex={visible ? undefined : -1}
+        onClick={() => {
+          setIsMenuOpen(false);
+          setIsMoreOpen(false);
+        }}
+      >
+        {label}
+      </Link>
+    </li>
+  );
   const themeButton = (
     <button
       key="theme"
@@ -112,7 +136,11 @@ export default function Header() {
       ref={headerRef}
       onKeyDown={(event) => {
         setInstant(true);
-        if (event.key === "Escape" && isMenuOpen) {
+        if (event.key === "Escape" && isMoreOpen) {
+          event.preventDefault();
+          moreRef.current?.focus();
+          setIsMoreOpen(false);
+        } else if (event.key === "Escape" && isMenuOpen) {
           event.preventDefault();
           triggerRef.current?.focus();
           setIsMenuOpen(false);
@@ -122,6 +150,7 @@ export default function Header() {
         if (!event.currentTarget.contains(event.relatedTarget)) {
           setInstant(true);
           setIsMenuOpen(false);
+          setIsMoreOpen(false);
         }
       }}
     >
@@ -132,6 +161,7 @@ export default function Header() {
         ref={brandRef}
         className="header-brand"
         to={settings.isSplash ? "/splash" : "/home"}
+        aria-label={`${greeting.logoName} home`}
         onClick={() => setIsMenuOpen(false)}
       >
         {greeting.logoName}
@@ -161,23 +191,28 @@ export default function Header() {
           aria-hidden={!visible}
           inert={!visible}
         >
-          {navItems.map(([to, label]) => (
-            <li key={to}>
-              <Link
-                to={to}
-                aria-current={
-                  location.pathname === to ||
-                  (to === "/home" && location.pathname === "/")
-                    ? "page"
-                    : undefined
-                }
-                tabIndex={visible ? undefined : -1}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {label}
-              </Link>
-            </li>
-          ))}
+          {isDesktop ? [
+              ...navGroups.main.map((item) => renderLink(item)),
+              <li key="more" className="menu-more">
+                <button
+                  ref={moreRef}
+                  type="button"
+                  className="menu-more-trigger"
+                  data-current={navGroups.more.some(([to]) => isCurrent(to)) || undefined}
+                  aria-expanded={isMoreOpen}
+                  aria-controls={moreId}
+                  onClick={() => setIsMoreOpen((open) => !open)}
+                >
+                  More
+                </button>
+                <ul id={moreId} className="menu-more-list" hidden={!isMoreOpen}>
+                  {navGroups.more.map((item) => renderLink(item))}
+                </ul>
+              </li>,
+              ...navGroups.action.map((item) => renderLink(item, "menu-action")),
+            ] : navItems.map((item) =>
+              renderLink(item, navGroups.action.some(([to]) => to === item[0]) ? "menu-action" : undefined),
+            )}
         </ul>
       </nav>
       {isDesktop && themeButton}
