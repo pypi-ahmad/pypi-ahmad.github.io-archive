@@ -51,4 +51,17 @@ describe("Route navigation", () => {
     expect(screen.getByRole("main")).not.toHaveFocus();
     expect(window.scrollTo).not.toHaveBeenCalled();
   });
+  it("puts the saved scroll position back after Back or Forward, and only then", () => {
+    const navigation = vi.spyOn(performance, "getEntriesByType");
+    sessionStorage.setItem(`scroll:${window.location.pathname}${window.location.search}`, "840");
+    const mount = () => render(<MemoryRouter initialEntries={["/"]}><RouteNavigation /><main>Home</main></MemoryRouter>);
+    navigation.mockReturnValue([{ type: "navigate" }]);
+    mount().unmount();
+    expect(window.scrollTo).not.toHaveBeenCalled();
+    navigation.mockReturnValue([{ type: "back_forward" }]);
+    mount();
+    expect(window.scrollTo).toHaveBeenCalledWith({ top: 840, behavior: "instant" });
+    navigation.mockRestore();
+    sessionStorage.clear();
+  });
 });

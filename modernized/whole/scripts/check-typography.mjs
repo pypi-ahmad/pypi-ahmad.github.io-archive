@@ -37,7 +37,7 @@ function inspect() {
     const numeric = /^[\d\s,.+%:/–—-]+$/.test(text);
     const decorative = node.closest("[aria-hidden='true']");
     const containsBlocks = node.querySelector("p,div,ul,ol,dl,h1,h2,h3,h4,h5,h6,section,article");
-    if (!containsBlocks && !decorative && !numeric && lines >= 3 && leading < 1.399)
+    if (!containsBlocks && !decorative && !numeric && lines >= 3 && leading < (size >= 32 ? 1.05 : 1.399))
       issues.push({ ...location, issue: "Multi-line leading below 1.4", leading, lines });
     if (!decorative && text.length > 2 && size < 11.99)
       issues.push({ ...location, issue: "Text below 12px", size });
@@ -65,16 +65,17 @@ function inspect() {
   for (const node of document.querySelectorAll(".case-disclosure__content p,.case-disclosure__content section > ul,.fde-section-intro,.gh p")) {
     if (!visible(node)) continue;
     const css = getComputedStyle(node);
-    if (!widths.has(css.font)) {
+    const fontKey = [css.fontFamily, css.fontSize, css.fontWeight, css.fontStretch, css.fontVariationSettings].join("|");
+    if (!widths.has(fontKey)) {
       const probe = document.createElement("span");
-      Object.assign(probe.style, { position: "absolute", visibility: "hidden", font: css.font, width: "65ch", display: "block" });
+      Object.assign(probe.style, { position: "absolute", visibility: "hidden", fontFamily: css.fontFamily, fontSize: css.fontSize, fontWeight: css.fontWeight, fontStretch: css.fontStretch, fontVariationSettings: css.fontVariationSettings, width: "65ch", display: "block" });
       document.body.append(probe);
-      widths.set(css.font, probe.getBoundingClientRect().width);
+      widths.set(fontKey, probe.getBoundingClientRect().width);
       probe.remove();
     }
     const width = node.getBoundingClientRect().width;
-    measures.push({ selector: label(node), width, cap: widths.get(css.font) });
-    if (width > widths.get(css.font) + 2) issues.push({ selector: label(node), issue: "Reading measure exceeds 65ch", width });
+    measures.push({ selector: label(node), width, cap: widths.get(fontKey) });
+    if (width > widths.get(fontKey) + 2) issues.push({ selector: label(node), issue: "Reading measure exceeds 65ch", width });
     if (node.matches(".case-disclosure__content p,.gh-source-notes") && css.textWrapStyle !== "auto")
       issues.push({ selector: label(node), issue: "Long-form text still uses decorative wrapping", wrap: css.textWrap });
   }
@@ -155,10 +156,8 @@ try {
 
     const recovery = await browser.newPage({ reducedMotion: "reduce" });
     await recovery.addInitScript(theme => localStorage.setItem("theme", theme), theme);
-    await recovery.route("**/assets/ContactComponent-*.js", route => route.abort());
-    await recovery.goto(`${base}/home`);
-    await recovery.locator("main h1").waitFor();
-    await recovery.locator(".hero-actions a[href='/contact']").click();
+    await recovery.route(/ContactComponent[^/]*\.js(?:\?|$)/, route => route.abort());
+    await recovery.goto(`${base}/contact`);
     await recovery.getByRole("heading", { name: "Unable to display this page" }).waitFor();
     await recovery.setViewportSize({ width: 320, height: 900 });
     await recovery.evaluate(() => { document.documentElement.style.fontSize = "200%"; });

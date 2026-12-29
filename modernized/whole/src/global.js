@@ -417,7 +417,7 @@ export const GlobalStyles = createGlobalStyle`
   :is(.hero-actions .button:not(.button-secondary), .motion-action,
       .projects-github-link, .education-projects-link,
       .skills-cta-actions a:first-child, .contact-action--primary,
-      .not-found-link):active {
+      .not-found-link, .gh-button):active {
     opacity: 1;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -436,7 +436,7 @@ export const GlobalStyles = createGlobalStyle`
       color var(--theme-transition-colors);
   }
   a:is(.degree-card__link, .cert-card__actions a):active:not(:focus-visible) {
-    opacity: 0.90;
+    opacity: 0.94;
   }
   @media (prefers-reduced-motion: no-preference) {
     a:is(.project-card, .contact-links-anchor, .degree-card__link, .cert-card__actions a):active:not(:focus-visible) {

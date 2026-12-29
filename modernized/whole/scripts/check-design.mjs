@@ -37,7 +37,7 @@ async function assertRoleColors(page, mode) {
     for (const node of document.querySelectorAll(labels)) {
       if (getComputedStyle(node).color !== normalize(theme.secondaryText)) failures.push(node.className);
     }
-    for (const node of document.querySelectorAll(".metrics-strip a strong,.professional-link,.fde-evidence-links a,.cert-card__actions a,.degree-card__link")) {
+    for (const node of document.querySelectorAll(".professional-link,.fde-evidence-links a,.cert-card__actions a,.degree-card__link")) {
       if (getComputedStyle(node).color !== normalize(theme.accentSolid)) failures.push(node.className + " interactive accent");
     }
     return failures;
@@ -58,10 +58,6 @@ try {
       await page.setViewportSize({ width: 1440, height: 900 });
       await page.goto(base + "/" + route);
       await page.locator("main h1").waitFor();
-      if (route === "home") {
-        await page.locator("#github-overview").scrollIntoViewIfNeeded();
-        await page.locator(".gh-preview").waitFor();
-      }
       await page.waitForLoadState("networkidle");
       assert.ok(await page.locator("main").innerText());
       await assertRoleColors(page, theme);
@@ -78,7 +74,7 @@ try {
         await page.screenshot({ path: join(output, route.replace("?", "-").replace("=", "-") + "-" + theme + "-" + width + ".png"), fullPage: true });
       }
     }
-    assert.ok(fonts.every(url => /\/assets\/MonaSans(Mono)?-Variable-.*\.woff2$/.test(new URL(url).pathname)), "Only the bundled Mona Sans fonts download: " + fonts.join(", "));
+    assert.ok(fonts.every(url => /\/_astro\/MonaSans(Mono)?-Variable\..*\.woff2$/.test(new URL(url).pathname)), "Only the bundled Mona Sans fonts download: " + fonts.join(", "));
     assert.deepEqual(errors, [], "No page errors");
     for (const width of [320, 768, 1280, 1440, 1920]) {
       for (const size of ["100%", "200%"]) {

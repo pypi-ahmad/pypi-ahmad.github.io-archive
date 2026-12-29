@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { chromium } from "playwright";
 
-const base = process.argv[2] ?? "http://localhost:3000";
+const base = process.argv[2] ?? "http://127.0.0.1:4173";
 // Run against either Vite mode; each geometry assertion targets a specific regression, not a full audit.
 const browser = await chromium.launch();
 let checks = 0;

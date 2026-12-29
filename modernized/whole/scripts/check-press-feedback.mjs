@@ -4,7 +4,7 @@ import { resolveTheme } from "../src/theme.js";
 
 const baseIndex = process.argv.indexOf("--base-url");
 if (baseIndex >= 0 && !process.argv[baseIndex + 1]) throw new Error("--base-url requires a URL");
-const bases = baseIndex >= 0 ? [process.argv[baseIndex + 1]] : ["http://localhost:3000", "http://127.0.0.1:4173"];
+const bases = baseIndex >= 0 ? [process.argv[baseIndex + 1]] : ["http://127.0.0.1:4173"];
 const browser = await chromium.launch();
 const targets = [
   ["projects", ".project-card"],
@@ -234,7 +234,7 @@ try {
           const pressed = await state(target);
           const staticFeedback = scenario.print || scenario.forcedColors;
           assert.equal(pressed.scale, staticFeedback || scenario.reducedMotion ? 1 : 0.98, `${base} ${selector}: scale ${JSON.stringify(scenario)}`);
-          assert.equal(pressed.opacity, staticFeedback || cardText ? 1 : 0.90, `${selector}: opacity`);
+          assert.equal(pressed.opacity, staticFeedback || cardText ? 1 : 0.94, `${selector}: opacity`);
           if (cardText && !staticFeedback) {
             await assertFilledState(cardText, `${base} ${selector}: pressed description`);
           }

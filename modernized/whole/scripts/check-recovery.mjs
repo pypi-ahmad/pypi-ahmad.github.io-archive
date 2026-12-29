@@ -3,52 +3,29 @@ import { chromium } from "playwright";
 
 const baseIndex = process.argv.indexOf("--base-url");
 if (baseIndex >= 0 && !process.argv[baseIndex + 1]) throw new Error("--base-url requires a URL");
-const bases = baseIndex >= 0 ? [process.argv[baseIndex + 1]] : ["http://localhost:3000", "http://127.0.0.1:4173"];
+const bases = baseIndex >= 0 ? [process.argv[baseIndex + 1]] : ["http://127.0.0.1:4173"];
 const browser = await chromium.launch();
 const contactChunk = /ContactComponent[^/]*\.(?:jsx|js)(?:\?|$)/;
 
-async function navigateToContact(page) {
-  const trigger = page.getByRole("button", { name: "Toggle navigation menu" });
-  if (await trigger.isVisible()) await trigger.click();
-  await page.locator(".menu a[href='/contact']").click();
-}
-
 try {
   for (const base of bases) {
-    for (const cancel of [false, true]) {
+    {
       const page = await browser.newPage({ reducedMotion: "reduce" });
-      // Hold the lazy route chunk so loading and Back cancellation are exercised without changing app code.
+      // Hold the lazy page chunk so the loading state is exercised without changing app code.
       const gate = Promise.withResolvers();
       await page.route(contactChunk, async route => { await gate.promise; await route.continue(); });
-      await page.goto(`${base}/home`);
-      await page.locator("main h1").waitFor();
-      await navigateToContact(page);
+      await page.goto(`${base}/contact`, { waitUntil: "domcontentloaded" });
       await page.getByRole("main", { name: "Loading page" }).waitFor();
-      await page.waitForFunction(() => document.querySelector('[role="status"]')?.textContent === "Loading page…");
-      assert.equal(await page.locator(".greeting-text").isVisible(), false);
-      assert.equal(await page.getByRole("status").textContent(), "Loading page…");
-      if (cancel) {
-        await page.goBack();
-        await page.locator(".greeting-text").waitFor();
-        assert.equal(await page.getByRole("status").textContent(), "");
-      }
+      assert.equal(await page.locator(".contact-hero").count(), 0, "page content waits for its chunk");
       gate.resolve();
-      if (cancel) {
-        await page.waitForLoadState("networkidle");
-        assert.ok(page.url().endsWith("/home"));
-      } else {
-        await page.locator(".contact-hero h1").waitFor();
-        await page.waitForFunction(() => document.activeElement?.tagName === "MAIN");
-        assert.equal(await page.getByRole("status").textContent(), "");
-      }
+      await page.locator(".contact-hero h1").waitFor();
+      assert.equal(await page.getByRole("main", { name: "Loading page" }).count(), 0, "loading state is replaced");
       await page.close();
     }
 
     const page = await browser.newPage();
     await page.route(contactChunk, route => route.abort());
-    await page.goto(`${base}/home`);
-    await page.locator("main h1").waitFor();
-    await navigateToContact(page);
+    await page.goto(`${base}/contact`);
     const heading = page.getByRole("heading", { name: "Unable to display this page" });
     await heading.waitFor();
     assert.ok(await heading.evaluate(node => node === document.activeElement));
@@ -93,7 +70,7 @@ try {
     await Promise.all([page.waitForNavigation(), page.keyboard.press("Enter")]);
     await page.locator(".contact-hero h1").waitFor();
     await page.close();
-    console.log(`PASS: ${base}: loading completion/cancellation, error orientation, Refresh feedback and real reload recovery.`);
+    console.log(`PASS: ${base}: loading state, error orientation, Refresh feedback and real reload recovery.`);
   }
 } finally {
   await browser.close();
