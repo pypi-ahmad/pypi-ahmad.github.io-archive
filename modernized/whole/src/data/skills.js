@@ -43,11 +43,11 @@ export const skillsPageData = {
       title: "Professional delivery",
       description: "Tools used in employer projects. The linked stories explain my contributions, team results, and the scope of that experience.",
       examples: [
-        { tools: ["Azure OpenAI", "Azure Content Understanding", "Azure Databricks"], context: "Grouped LLM extraction over CU Markdown, with confidence-aware four-pass extraction and validation. The revised pipeline went live in September 2026.", label: "Prior-authorization processing", href: "/experience#prior-authorization" },
+        { tools: ["Azure OpenAI", "Azure Content Understanding", "Azure Databricks"], context: "Grouped LLM extraction over Azure Content Understanding Markdown, with confidence-aware four-pass extraction and validation. The revised pipeline went live in September 2026.", label: "Prior-authorization processing", href: "/experience#prior-authorization" },
         { tools: ["LangGraph", "Streamlit"], context: "Specialist document checks, evidence review, and investigator-facing reporting.", label: "Healthcare integrity workflows", href: "/experience#healthcare-integrity" },
         { tools: ["Milvus", "Playwright", "Model Context Protocol"], context: "Retrieval, reranking, and browser observations for multi-agent reasoning.", label: "Computer-use workflow", href: "/experience#computer-use" },
-        { tools: ["Python", "FastAPI", "Azure App Service", "Azure Blob Storage", "Azure Functions", "Azure CLU", "Random Forest", "XGBoost", "Power BI"], context: "Improved an existing warranty system through Random Forest retraining, XGBoost comparison, LUIS-to-CLU migration, and dashboards. CLU calls remained in FastAPI; separate data processing moved through Blob Storage to Functions.", label: "Warranty processing", href: "/experience#warranty-processing" },
-        { tools: ["AWS"], context: "AWS Lex, Lambda, and S3 in the separate FMCG conversational B2B reordering engagement.", label: "Cognizant experience", href: "/experience" },
+        { tools: ["Python", "FastAPI", "Azure App Service", "Azure Blob Storage", "Azure Functions", "Azure CLU", "Random Forest", "XGBoost", "Power BI"], context: "Improved an existing warranty system through Random Forest retraining, XGBoost comparison, migration from LUIS to Azure Conversational Language Understanding (CLU), and dashboards. CLU calls remained in FastAPI; separate data processing moved through Blob Storage to Functions.", label: "Warranty processing", href: "/experience#warranty-processing" },
+        { tools: ["AWS"], context: "AWS Lex, Lambda, and S3 in the separate fast-moving consumer goods (FMCG) conversational B2B reordering engagement.", label: "Cognizant experience", href: "/experience" },
       ],
     },
     {

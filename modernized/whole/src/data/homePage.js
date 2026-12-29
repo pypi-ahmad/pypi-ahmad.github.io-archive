@@ -1,7 +1,7 @@
 // Skills retains its existing evidence selection; Home uses the compact metrics below.
 export const homePageData = {
   hero: {
-    eyebrow: "AI & Data Science Engineer · Gurugram, India",
+    eyebrow: "Ahmad Mujtaba · Gurugram, India",
     title: "Production AI Engineer building healthcare and document AI systems.",
     introduction:
       "At Deloitte, I took healthcare and insurance AI pipelines from design through production deployment, including prior authorization. At Cognizant, I modernized automotive warranty systems using machine learning, NLP, and cloud automation.",
@@ -89,12 +89,12 @@ export const featuredProfessionalProjects = [
   },
   {
     id: "computer-use", company: "Deloitte", title: "Computer-use and multi-agent reasoning",
-    summary: "Combine Milvus retrieval and reranking with Playwright MCP browser observations to support multi-agent reasoning.",
+    summary: "Milvus retrieval and reranking combined with Playwright MCP browser observations to support multi-agent reasoning.",
     contribution: "I contributed retrieval and failure-aware routing, and built accessibility-tree and compressed-vision context. Task completion and prompt-token use were evaluated as separate outcomes.",
   },
   {
     id: "warranty-processing", company: "Cognizant", title: "Warranty classification and NLP processing",
-    summary: "Improve an existing warranty system connecting Random Forest classification, NLP processing, and operational dashboards, with recall guiding model evaluation.",
-    contribution: "I retrained and tuned Random Forest, compared XGBoost, and built dashboards. CLU calls remained in FastAPI; separate processing was offloaded through Blob Storage to Azure Functions.",
+    summary: "Improvements to an existing warranty system that connects Random Forest classification, NLP processing, and operational dashboards, with recall guiding model evaluation.",
+    contribution: "I retrained and tuned Random Forest, compared XGBoost, and built dashboards. Conversational Language Understanding (CLU) calls remained in FastAPI; separate processing was offloaded through Blob Storage to Azure Functions.",
   },
 ];

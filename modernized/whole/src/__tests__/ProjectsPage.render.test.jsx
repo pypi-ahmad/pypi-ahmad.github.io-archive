@@ -44,7 +44,7 @@ describe("Projects page", () => {
   });
   it("renders the recruiter-focused hero", () => {
     renderWithProviders(<Projects />);
-    expect(screen.getByText(/Each case study explains the problem/)).toBeInTheDocument();
+    expect(screen.getByText(/Each case study covers the problem/)).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1, name: "Projects" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "View GitHub profile" })).toHaveAttribute(
       "href",

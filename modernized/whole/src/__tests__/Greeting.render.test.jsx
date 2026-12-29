@@ -15,7 +15,7 @@ describe("Home hero", () => {
       })
     ).toBeInTheDocument();
     expect(
-      screen.getByText("AI & Data Science Engineer · Gurugram, India")
+      screen.getByText("Ahmad Mujtaba · Gurugram, India")
     ).toBeInTheDocument();
     expect(
       screen.getByText(/At Deloitte, I took healthcare and insurance AI pipelines from design through production deployment, including prior authorization/)

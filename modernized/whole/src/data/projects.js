@@ -5,7 +5,7 @@
 export const projectsHeader = {
   title: "Projects",
   description:
-    "Explore the AI tools, experiments, and engineering projects I’ve built. Each case study explains the problem, my approach, the results, and what I learned. You’ll also find source code, diagrams, and implementation notes for my AI and machine learning projects.",
+    "AI tools, experiments, and engineering projects I’ve built, with source code, diagrams, and implementation notes. Each case study covers the problem, my approach, the evidence, and what I learned.",
 };
 
 export const projects = {
@@ -42,7 +42,7 @@ export const projects = {
       name: "Autonomous Coding Agent Crew",
       url: "https://github.com/pypi-ahmad/autonomous-coding-agent-crew",
       description:
-        "Local-first CrewAI and LangGraph coding crew with planning, parallel specialists, review, testing, debugging, documentation, and quality gates.",
+        "A local coding crew. It plans a task, splits work across parallel specialists, then reviews, tests, debugs, and documents the result behind quality gates. Built with CrewAI and LangGraph.",
       category: "Agentic AI · Developer Tools",
     },
     {
@@ -77,7 +77,7 @@ export const projects = {
       name: "Document Intelligence Agent",
       url: "https://github.com/pypi-ahmad/document-intelligence-agent",
       description:
-        "GraphRAG document Q&A agent using LangGraph and ArcadeDB for extraction, community detection, hybrid retrieval, verification, and cross-document comparison.",
+        "Answers questions across documents. The agent extracts a knowledge graph, detects communities, retrieves with hybrid search, verifies answers, and compares documents. Uses LangGraph and ArcadeDB.",
       category: "Document AI · GraphRAG",
     },
     {

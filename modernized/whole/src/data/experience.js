@@ -14,8 +14,8 @@ export const warrantyOutcome = {
 };
 
 export const careerStages = [
-  { title: "ML, NLP & data science", period: "Sep 2022 – Dec 2024", description: "At Cognizant, I worked on warranty-claim classification and NLP processing: retraining and tuning Random Forest, comparing XGBoost, migrating LUIS to Azure CLU, and building analytics and drift dashboards." },
-  { title: "Conversational AI", period: "Jan – May 2025", description: "At Cognizant, I built a conversational B2B reordering workflow for an FMCG engagement using AWS Lex, Azure OpenAI, AWS Lambda, and Amazon S3." },
+  { title: "ML, NLP & data science", period: "Sep 2022 – Dec 2024", description: "At Cognizant, I worked on warranty-claim classification and NLP processing: retraining and tuning Random Forest, comparing XGBoost, migrating Language Understanding Intelligent Service (LUIS) to Azure Conversational Language Understanding (CLU), and building analytics and drift dashboards." },
+  { title: "Conversational AI", period: "Jan – May 2025", description: "At Cognizant, I built a conversational B2B reordering workflow for a fast-moving consumer goods (FMCG) engagement using AWS Lex, Azure OpenAI, AWS Lambda, and Amazon S3." },
   { title: "GenAI & agentic AI", period: "Jul 2025 – Present", description: "At Deloitte, I build document-processing pipelines, retrieval systems, and agentic workflows. My work spans grouped extraction, confidence-aware validation, Milvus retrieval, browser-agent context, and healthcare integrity analytics." },
 ];
 
@@ -48,12 +48,12 @@ export const experience = {
               context: "Healthcare document processing with Azure Databricks, Azure Content Understanding, and Azure OpenAI, from fax intake and classification to extraction, validation, routing, and recovery. The grouped extraction revision went live in production in September 2026.",
               story: {
                 problem: "A large U.S. healthcare payer needed to turn incoming fax packets into usable operational data. Handwriting, nonstandard forms, business rules, and a 117-field schema made extraction difficult. Requesting every field in one call also created context-management problems.",
-                finding: "I found values in Azure Content Understanding's Markdown that its structured extraction had omitted or hallucinated. We changed the approach to use CU for Markdown generation, then extract fields through separate Azure OpenAI calls.",
+                finding: "I found values in Azure Content Understanding's Markdown that its structured extraction had omitted or hallucinated. We changed the approach to use Content Understanding for Markdown generation, then extract fields through separate Azure OpenAI calls.",
                 decisions: [
                   "Designed the production revision around seven calls grouping related fields, replacing one call requesting all 117 fields.",
                   "Designed confidence-aware four-pass extraction, retries, and validation, preserving explicit routing and recovery outcomes.",
                   "Migrated GPT-4.1 to GPT-5.2 and rewrote prompts for the new model, using manual review and regression tests to check changes.",
-                  "Kept classification and extraction as separate stages: classify authorization type and urgency first, then extract the eligible new-authorization category. Produce RPA-ready CSV/JSON and annotated PDFs."
+                  "Kept classification and extraction as separate stages: classify authorization type and urgency first, then extract the eligible new-authorization category. Produce CSV/JSON ready for robotic process automation (RPA) and annotated PDFs."
                 ],
                 lesson: "I learned to research existing solutions before choosing an approach and to inspect intermediate evidence when results fail. I weigh model quality against cost. Early manual review, context management, stronger prompt instructions, and regression tests help me check changes consistently."
               },

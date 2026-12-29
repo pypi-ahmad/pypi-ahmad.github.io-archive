@@ -29,7 +29,7 @@ describe("projects data", () => {
     expect(projectsHeader).toEqual({
       title: "Projects",
       description:
-        "Explore the AI tools, experiments, and engineering projects I’ve built. Each case study explains the problem, my approach, the results, and what I learned. You’ll also find source code, diagrams, and implementation notes for my AI and machine learning projects.",
+        "AI tools, experiments, and engineering projects I’ve built, with source code, diagrams, and implementation notes. Each case study covers the problem, my approach, the evidence, and what I learned.",
     });
   });
 
