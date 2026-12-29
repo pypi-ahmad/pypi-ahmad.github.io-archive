@@ -28,8 +28,10 @@ export default function ProfessionalWork() {
         <p className="professional-company">{project.company}</p>
         <h3 id={`professional-${project.id}`} className="text-primary">{project.title}</h3>
         <p>{project.summary}</p>
-        <h4 className="text-primary">My contribution</h4>
-        <p>{project.contribution}</p>
+        <details className="professional-contribution">
+          <summary className="text-primary">My contribution</summary>
+          <p>{project.contribution}</p>
+        </details>
         <Link className="professional-link" to={`/experience#${project.id}`} aria-label={`Read ${project.title} professional story`}>Read project story</Link>
       </motion.article>)}
     </div>

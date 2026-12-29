@@ -53,6 +53,7 @@
   align-items: center;
   justify-content: center;
   min-height: var(--control-height);
+  border-radius: var(--control-radius);
   font-weight: 700;
   text-decoration: none;
 }

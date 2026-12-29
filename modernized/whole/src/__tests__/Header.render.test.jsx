@@ -23,7 +23,7 @@ describe("Header — UI Rendering", () => {
     const { container } = renderWithProviders(<Header />);
     await openMenu();
     expect([...container.querySelectorAll(".menu a")].map(node => node.textContent)).toEqual([
-      "Contact", "Home", "Experience", "Projects", "Skills", "Forward-deployed AI", "Education", "GitHub",
+      "Contact", "Home", "Experience", "Projects", "Skills", "Forward-deployed AI", "Education", "GitHub stats",
     ]);
   });
   it("measures the sticky header, updates on resize, and cleans up", () => {
@@ -77,7 +77,7 @@ describe("Header — UI Rendering", () => {
       "Forward-deployed AI",
       "Skills",
       "Projects",
-      "GitHub",
+      "GitHub stats",
       "Contact",
     ];
     navLabels.forEach((label) => {

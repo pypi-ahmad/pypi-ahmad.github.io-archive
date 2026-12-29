@@ -92,7 +92,7 @@ export const routes = [
   {
     slug: "github",
     page: "github",
-    nav: "GitHub",
+    nav: "GitHub stats",
     navGroup: "more",
     path: "/github",
     title: "GitHub statistics & contribution arcade | Ahmad Mujtaba",

@@ -53,6 +53,14 @@ const WorkCard = styled(motion.article)`
     margin: 0;
     line-height: 1.55;
   }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    margin-top: 0.5rem;
+    color: var(--accent-solid);
+    text-underline-offset: 0.2em;
+  }
 `;
 
 const Closing = styled(motion.div)`
@@ -83,13 +91,6 @@ const Closing = styled(motion.div)`
 
 const ContactLink = styled(Link)`
   flex: 0 1 auto;
-  padding: 0.8rem 1.25rem;
-  border-radius: ${props => props.theme.controlRadius};
-  background: ${props => props.theme.accentGradient};
-  color: ${props => props.theme.accentText};
-  font-weight: 700;
-  text-decoration: none;
-
   &:focus-visible {
     outline: 2px solid var(--accent-solid);
     outline-offset: 3px;
@@ -115,6 +116,7 @@ export default function HomeDetails() {
           >
             <h3 className="text-primary">{area.title}</h3>
             <p className="text-secondary">{area.description}</p>
+            <Link to={area.proof.href}>{area.proof.label}</Link>
           </WorkCard>
         ))}
       </WorkGrid>
@@ -129,7 +131,7 @@ export default function HomeDetails() {
             {homePageData.closing.description}
           </p>
         </div>
-        <ContactLink className="motion-action" to="/contact">
+        <ContactLink className="action fill-accent text-on-accent motion-action" to="/contact">
           Contact me
         </ContactLink>
       </Closing>

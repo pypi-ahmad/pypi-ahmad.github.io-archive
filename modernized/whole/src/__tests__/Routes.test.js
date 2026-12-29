@@ -53,7 +53,7 @@ describe("route table", () => {
       ["/skills", "Skills"],
       ["/fde", "Forward-deployed AI"],
       ["/education", "Education"],
-      ["/github", "GitHub"],
+      ["/github", "GitHub stats"],
     ]);
   });
 

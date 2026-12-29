@@ -134,13 +134,13 @@ async function inspectInteractions() {
   assert.deepEqual(report.idleLongTasks, [], "no repeated animation work after settling");
 
   // Keyboard traversal must expose offscreen content before an entrance ends.
-  const focusableCount = await page.locator("a:visible, button:visible").count();
+  const focusableCount = await page.locator("a:visible, button:visible, summary:visible").count();
   for (let tab = 0; tab < focusableCount; tab++) {
     await page.keyboard.press("Tab");
     assert.ok(await page.evaluate(() => {
       const focused = document.activeElement;
       const style = getComputedStyle(focused);
-      if (!focused.matches("a, button")) return false;
+      if (!focused.matches("a, button, summary")) return false;
       for (let parent = focused; parent; parent = parent.parentElement) {
         if (getComputedStyle(parent).opacity === "0") return false;
       }

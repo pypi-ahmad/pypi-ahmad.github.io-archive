@@ -26,7 +26,7 @@ try {
     assert.equal(await page.locator(".fde-learning-list li").count(), 7);
     assert.equal(await page.locator(".menu a[href='/fde']").getAttribute("aria-current"), "page");
     const labels = await page.locator(".menu a").allTextContents();
-    assert.deepEqual(labels.filter(label => label !== "Home").sort(), ["Contact", "Education", "Experience", "Forward-deployed AI", "GitHub", "Projects", "Skills"]);
+    assert.deepEqual(labels.filter(label => label !== "Home").sort(), ["Contact", "Education", "Experience", "Forward-deployed AI", "GitHub stats", "Projects", "Skills"]);
     await page.evaluate(() => document.fonts.ready);
     for (const width of [320, 375, 900, 1280, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 });

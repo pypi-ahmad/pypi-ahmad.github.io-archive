@@ -24,7 +24,7 @@ describe("Home professional evidence", () => {
     expect(screen.getAllByRole("article")).toHaveLength(3);
     for (const project of featuredProfessionalProjects) {
       const card = within(screen.getByRole("article", { name: project.title }));
-      expect(card.getByRole("heading", { name: "My contribution" })).toBeInTheDocument();
+      expect(card.getByText("My contribution")).toBeInTheDocument();
       expect(card.getByText(project.company)).toBeInTheDocument();
       expect(card.getByRole("link")).toHaveAttribute("href", `/experience#${project.id}`);
     }

@@ -31,19 +31,7 @@ const Grid = styled.div`
 `;
 
 const ProjectsLink = styled(Link)`
-  display: inline-flex;
   margin-top: 2rem;
-  padding: 0.9rem 1.5rem;
-  border-radius: ${props => props.theme.controlRadius};
-  background: ${props => props.theme.accentGradient};
-  color: ${props => props.theme.accentText};
-  font-weight: 700;
-  text-decoration: none;
-
-  &:hover {
-    color: ${props => props.theme.accentText};
-    transform: translateY(-2px);
-  }
 `;
 
 export default function FeaturedProjects() {
@@ -62,7 +50,7 @@ export default function FeaturedProjects() {
           <ProjectCard key={project.id} repo={project} caseStudy revealIndex={index} />
         ))}
       </Grid>
-      <ProjectsLink className="motion-action" to="/projects">
+      <ProjectsLink className="action fill-accent text-on-accent motion-action" to="/projects">
         View projects
       </ProjectsLink>
     </Container>

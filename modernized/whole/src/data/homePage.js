@@ -50,21 +50,25 @@ export const homePageData = {
       title: "Agentic systems",
       description:
         "Stateful tool use, approval gates, memory, retries, and explicit failure handling.",
+      proof: { label: "Example: LangGraph healthcare workflow", href: "/experience#healthcare-integrity" },
     },
     {
       title: "Retrieval & document AI",
       description:
         "Hybrid retrieval, multimodal extraction, typed outputs, citations, and human review.",
+      proof: { label: "Example: prior-authorization pipeline", href: "/experience#prior-authorization" },
     },
     {
       title: "Evaluation & reliability",
       description:
         "Fixed benchmarks, comparison loops, confidence logic, regression checks, and observability.",
+      proof: { label: "Example: prompt optimizer", href: "/projects#self-improving-prompt-optimizer" },
     },
     {
       title: "Model adaptation & delivery",
       description:
         "LoRA/QLoRA workflows, schema-first services, reproducible environments, and deployment controls.",
+      proof: { label: "Example: LoRA Fine-tune Studio", href: "/projects#lora-fine-tune-studio" },
     },
   ],
   closing: {

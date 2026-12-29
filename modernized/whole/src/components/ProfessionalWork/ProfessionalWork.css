@@ -18,7 +18,11 @@
 .professional-grid article { min-width: 0; padding: var(--card-padding); border: 1px solid; border-radius: var(--surface-radius); }
 .professional-company { margin-top: 0; }
 .professional-grid h3 { font-size: 1.25rem; line-height: 1.4; }
-.professional-grid h4 { font-size: 1rem; margin-bottom: 0.5rem; }
+.professional-contribution summary { display: flex; align-items: center; min-height: var(--touch-target); font-weight: 500; cursor: pointer; }
+.professional-contribution p { margin-top: 0.25rem; }
+.professional-contribution summary::after { content: ""; inline-size: 0.4em; block-size: 0.4em; margin-inline-start: 0.6rem; border-inline-end: 2px solid currentColor; border-block-end: 2px solid currentColor; transform: translateY(-20%) rotate(45deg); }
+.professional-contribution[open] summary::after { transform: translateY(20%) rotate(225deg); }
+.professional-contribution summary:focus-visible { outline: 2px solid var(--accent-solid); outline-offset: 2px; }
 .professional-link { color: var(--accent-solid); display: inline-flex; align-items: center; min-height: var(--touch-target); text-underline-offset: 0.2em; }
 .professional-link:focus-visible, .metrics-strip a:focus-visible { outline: 2px solid var(--accent-solid); outline-offset: 4px; }
 @media (max-width: 1000px) {

@@ -86,7 +86,7 @@ describe("Navigation disclosure", () => {
       name: "Toggle navigation menu",
     });
     await user.click(trigger);
-    screen.getByRole("link", { name: "GitHub", exact: true }).focus();
+    screen.getByRole("link", { name: "GitHub stats", exact: true }).focus();
     await user.tab();
     expect(
       screen.getByRole("button", { name: "Outside action" }),
@@ -113,10 +113,10 @@ describe("Navigation disclosure", () => {
         expect(bar.getByRole("link", { name: "Contact" })).toBeVisible();
         const more = bar.getByRole("button", { name: "More" });
         expect(more).toHaveAttribute("aria-expanded", "false");
-        expect(bar.queryByRole("link", { name: "GitHub" })).not.toBeInTheDocument();
+        expect(bar.queryByRole("link", { name: "GitHub stats" })).not.toBeInTheDocument();
         await user.click(more);
         expect(more).toHaveAttribute("aria-expanded", "true");
-        expect(bar.getByRole("link", { name: "GitHub" })).toBeVisible();
+        expect(bar.getByRole("link", { name: "GitHub stats" })).toBeVisible();
         expect(bar.getByRole("link", { name: "Education" })).toBeVisible();
         expect(bar.getByRole("link", { name: "Forward-deployed AI" })).toBeVisible();
         expect(bar.queryByRole("link", { name: "Exam prep" })).not.toBeInTheDocument();
