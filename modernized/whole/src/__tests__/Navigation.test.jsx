@@ -27,7 +27,7 @@ describe("Navigation — Route Resolution", () => {
     await renderAtRoute("/fde");
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("My path toward forward-deployed AI engineering.");
     await userEvent.setup().click(screen.getByRole("button", { name: "Toggle navigation menu" }));
-    expect(screen.getByRole("link", { name: "FDE", exact: true })).toHaveAttribute("aria-current", "page");
+    expect(screen.getByRole("link", { name: "Forward-deployed AI", exact: true })).toHaveAttribute("aria-current", "page");
   });
   it("'/' renders the Home page (isSplash=false)", async () => {
     await renderAtRoute("/");
@@ -76,7 +76,7 @@ describe("Navigation — header links", () => {
   }
   it.each([
     ["Experience", "/experience"],
-    ["Education and certifications", "/education"],
+    ["Education", "/education"],
     ["Contact", "/contact"],
     ["Projects", "/projects"],
     ["Skills", "/skills"],

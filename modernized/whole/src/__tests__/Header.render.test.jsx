@@ -23,7 +23,7 @@ describe("Header — UI Rendering", () => {
     const { container } = renderWithProviders(<Header />);
     await openMenu();
     expect([...container.querySelectorAll(".menu a")].map(node => node.textContent)).toEqual([
-      "Home", "Experience", "Projects", "Skills", "FDE", "Education and certifications", "Exam prep", "GitHub", "Contact",
+      "Home", "Experience", "Projects", "Skills", "Forward-deployed AI", "Education", "Exam prep", "GitHub", "Contact",
     ]);
   });
   it("measures the sticky header, updates on resize, and cleans up", () => {
@@ -72,9 +72,9 @@ describe("Header — UI Rendering", () => {
     await openMenu();
     const navLabels = [
       "Home",
-      "Education and certifications",
+      "Education",
       "Experience",
-      "FDE",
+      "Forward-deployed AI",
       "Skills",
       "Projects",
       "GitHub",
@@ -89,7 +89,7 @@ describe("Header — UI Rendering", () => {
     renderWithProviders(<Header />);
     await openMenu();
     expect(screen.getByText("Home").closest("a")).toHaveAttribute("href", "/home");
-    expect(screen.getByText("Education and certifications").closest("a")).toHaveAttribute("href", "/education");
+    expect(screen.getByText("Education").closest("a")).toHaveAttribute("href", "/education");
     expect(screen.getByText("Experience").closest("a")).toHaveAttribute("href", "/experience");
     expect(screen.getByText("Skills").closest("a")).toHaveAttribute("href", "/skills");
     expect(screen.getByText("Projects").closest("a")).toHaveAttribute("href", "/projects");

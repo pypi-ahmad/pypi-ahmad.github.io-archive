@@ -21,9 +21,7 @@ export function MetricsStrip() {
 
 export default function ProfessionalWork() {
   return <section id="professional-work" className="professional-section text-secondary" aria-labelledby="professional-work-title">
-    <p className="professional-eyebrow text-secondary">Selected professional work</p>
     <h2 id="professional-work-title" className="text-primary">Featured professional projects</h2>
-    <p>Three projects spanning production machine learning, document AI, and agentic workflows.</p>
     <Link className="professional-link" to="/experience">View all professional work</Link>
     <div className="professional-grid">
       {featuredProfessionalProjects.map((project, index) => <motion.article {...revealMotion(index)} key={project.id} aria-labelledby={`professional-${project.id}`} className="fill-card border-soft">

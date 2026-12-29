@@ -16,7 +16,6 @@ const Title = styled(motion.h2)`
   color: ${props => props.theme.text};
   font-size: var(--section-title-size);
   margin: 0 0 var(--stack-lg);
-  font-weight: bold;
 
   @media (max-width: 768px) {
     font-size: var(--section-title-size);

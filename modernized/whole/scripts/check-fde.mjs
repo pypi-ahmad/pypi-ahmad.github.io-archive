@@ -24,9 +24,9 @@ try {
     assert.equal(await page.locator("link[rel='canonical']").getAttribute("href"), "https://pypi-ahmad.github.io/fde");
     assert.equal(await page.locator(".fde-card").count(), 9);
     assert.equal(await page.locator(".fde-learning-list li").count(), 6);
-    assert.equal(await page.getByRole("link", { name: "FDE", exact: true }).getAttribute("aria-current"), "page");
+    assert.equal(await page.getByRole("link", { name: "Forward-deployed AI", exact: true }).getAttribute("aria-current"), "page");
     const labels = await page.locator(".menu a").allTextContents();
-    assert.deepEqual(labels, ["Home", "Experience", "Projects", "Skills", "FDE", "Education and certifications", "GitHub", "Contact"]);
+    assert.deepEqual(labels, ["Home", "Experience", "Projects", "Skills", "Forward-deployed AI", "Education", "GitHub", "Contact"]);
     await page.evaluate(() => document.fonts.ready);
     for (const width of [320, 375, 900, 1280, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 });
@@ -56,7 +56,7 @@ try {
     await page.locator("main h1").waitFor();
     await page.setViewportSize({ width: 320, height: 900 });
     await page.getByRole("button", { name: "Toggle navigation menu" }).click();
-    await page.getByRole("link", { name: "FDE", exact: true }).click();
+    await page.getByRole("link", { name: "Forward-deployed AI", exact: true }).click();
     await page.locator(".fde-grid").waitFor();
     assert.equal(await page.getByRole("button", { name: "Toggle navigation menu" }).getAttribute("aria-expanded"), "false");
     assert.deepEqual(errors, []);

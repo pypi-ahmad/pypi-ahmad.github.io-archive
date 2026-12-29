@@ -61,7 +61,7 @@ export const routes = [
   {
     slug: "fde",
     page: "fde",
-    nav: "FDE",
+    nav: "Forward-deployed AI",
     path: "/fde",
     title: "FDE learning journey | Ahmad Mujtaba",
     description: fdePageData.description,
@@ -69,7 +69,7 @@ export const routes = [
   {
     slug: "education",
     page: "education",
-    nav: "Education and certifications",
+    nav: "Education",
     path: "/education",
     title: "Education & certifications | Ahmad Mujtaba",
     description:
